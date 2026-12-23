@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Dictation; asked for on first use of the mic. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Notifications when a reply is ready; asked for from the bell. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The position sent with messages, for "near me"; asked for with the first message. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Network callbacks, to send waiting notifications as soon as the phone is back online. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Reminders go off from the phone itself, at their minute, offline too (offline/ReminderAlarms.kt). -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <!-- Replies read aloud play on with the screen locked or the app in the background (speech/SpeechService.kt). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Keeps the listener watchdog scheduled across restarts. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- The names of the apps whose notifications are sent; this app is not on the Play Store. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!-- Cleartext stays permitted at the platform level, but the app sends no pairing
+         token and no session over it: only https routes are trusted, and the phone's own
+         loopback never, a debug build taking http to the emulator's host alone
+         (`data/Trust.kt`, `AUTH.md`). TLS is what keeps the token from whoever answers
+         at an address, since the server's id is public. The session token is the one
+         thing a backup must not carry (`res/xml/data_extraction_rules.xml`). -->
+    <application
+        android:name=".AssistantApp"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:localeConfig="@xml/locales_config"
+        tools:targetApi="33"
+        android:usesCleartextTraffic="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Assistant">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- The pairing link the phone's camera opens from the server's QR code
+                 (AUTH.md). The scheme comes from `pairScheme` in app/build.gradle.kts,
+                 so renaming the project changes it in one place; so does
+                 PairLink.parse, through BuildConfig.PAIR_SCHEME. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="pair"
+                    android:scheme="${pairScheme}" />
+            </intent-filter>
+        </activity>
+        <!-- The phone's notifications, sent to the server while "Send notifications" is on. -->
+        <service
+            android:name=".phone.NotificationListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- Reconnects the listener when Android dropped it (phone/ListenerWatchdog.kt). -->
+        <service
+            android:name=".phone.ListenerWatchdog"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Syncs what the phone keeps offline in the background, and after a nudge (offline/SyncJob.kt). -->
+        <service
+            android:name=".offline.SyncJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Turned on and off to make Android bind the listener again (phone/ListenerNudge.kt). -->
+        <receiver
+            android:name=".phone.ListenerNudge"
+            android:enabled="false"
+            android:exported="false" />
+        <!-- A reply typed into a chat's notification (push/Push.kt). -->
+        <receiver
+            android:name=".push.ReplyReceiver"
+            android:exported="false" />
+        <!-- Snooze or Done tapped on a reminder's notification (push/Push.kt). -->
+        <receiver
+            android:name=".push.ReminderActionReceiver"
+            android:exported="false" />
+        <!-- A train ticket's departure is near, and alarms again after a restart (tickets/TicketKeeper.kt). -->
+        <receiver
+            android:name=".tickets.TicketAlarmReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".tickets.TicketBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- A reminder's time came, and alarms again after a restart (offline/ReminderAlarms.kt). -->
+        <receiver
+            android:name=".offline.ReminderAlarmReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".offline.ReminderBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- Allow or Don't allow tapped on a guard question's notification (push/Push.kt). -->
+        <receiver
+            android:name=".push.QuestionActionReceiver"
+            android:exported="false" />
+        <!-- Replies read aloud (speech/SpeechService.kt). Exported for the lock screen,
+             the notification and Bluetooth; other apps may only play, pause and stop. -->
+        <service
+            android:name=".speech.SpeechService"
+            android:exported="true"
+            tools:ignore="ExportedService"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".push.UnifiedPushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.unifiedpush.android.connector.PUSH_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- A kept PDF handed to another app ("Open with…", ui/components/PdfViewer.kt). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files" />
+        </provider>
+
+        <!-- AppCompat keeps the chosen language itself before Android 13. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+    </application>
+
+</manifest>

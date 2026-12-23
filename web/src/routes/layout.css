@@ -1,0 +1,854 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+
+@theme {
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+	--color-accent-1: #22d3ee;
+	--color-accent-2: #6366f1;
+	--color-accent-3: #d946ef;
+	--color-accent-4: #fb923c;
+
+	--animate-shimmer: shimmer 2.2s linear infinite;
+	--animate-orb: orb 8s linear infinite;
+	--animate-rise: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+	@keyframes shimmer {
+		from {
+			background-position: 200% 0;
+		}
+		to {
+			background-position: -200% 0;
+		}
+	}
+	@keyframes orb {
+		to {
+			transform: rotate(1turn);
+		}
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+	}
+}
+
+/* ---------------------------------------------------------------- tokens */
+
+:root {
+	color-scheme: light dark;
+
+	--bg: #fbfaff;
+	--bg-elev: #ffffffcc;
+	--surface: #f3f1fb;
+	--surface-2: #eae7f6;
+	--border: #e3dff0;
+	--border-strong: #d2cce6;
+	--fg: #1a1830;
+	--fg-muted: #5d5a78;
+	--fg-subtle: #8c89a6;
+	--user-bubble: linear-gradient(135deg, #eef2ff, #fae8ff);
+	--user-border: #ddd6fe;
+	--grad: linear-gradient(
+		120deg,
+		var(--color-accent-1),
+		var(--color-accent-2) 40%,
+		var(--color-accent-3) 75%,
+		var(--color-accent-4)
+	);
+	--ring: #8b5cf6;
+	--danger: #e11d48;
+	--success: #059669;
+	--warning: #d97706;
+	--shadow-lg: 0 10px 40px -12px rgb(76 29 149 / 0.25), 0 2px 8px -2px rgb(76 29 149 / 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #09090f;
+		--bg-elev: #13121dcc;
+		--surface: #15141f;
+		--surface-2: #1d1b2b;
+		--border: #262437;
+		--border-strong: #34314b;
+		--fg: #ecebf5;
+		--fg-muted: #a3a0bd;
+		--fg-subtle: #6e6b88;
+		--user-bubble: linear-gradient(135deg, #1e1b4b, #3b0f4a);
+		--user-border: #3f3470;
+		--ring: #a78bfa;
+		--danger: #fb7185;
+		--success: #34d399;
+		--warning: #fbbf24;
+		--shadow-lg: 0 10px 40px -12px rgb(0 0 0 / 0.7), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+	}
+}
+
+@layer base {
+	html {
+		background: var(--bg);
+	}
+
+	html,
+	body {
+		height: 100%;
+		color: var(--fg);
+		font-family: var(--font-sans);
+		font-feature-settings: 'cv11', 'ss01', 'ss03';
+		-webkit-font-smoothing: antialiased;
+		-webkit-tap-highlight-color: transparent;
+		text-rendering: optimizeLegibility;
+	}
+
+	body {
+		overscroll-behavior: none;
+	}
+
+	::selection {
+		background: color-mix(in oklab, var(--color-accent-2) 30%, transparent);
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border-strong) transparent;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+		border-radius: 6px;
+	}
+}
+
+/* ------------------------------------------------------------- utilities */
+
+@utility text-gradient {
+	background: var(--grad);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+@utility glass {
+	background: var(--bg-elev);
+	backdrop-filter: blur(20px) saturate(1.6);
+	-webkit-backdrop-filter: blur(20px) saturate(1.6);
+}
+
+@utility shimmer-text {
+	background: linear-gradient(
+		90deg,
+		var(--fg-subtle) 0%,
+		var(--fg-subtle) 35%,
+		var(--fg) 50%,
+		var(--fg-subtle) 65%,
+		var(--fg-subtle) 100%
+	);
+	background-size: 200% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: var(--animate-shimmer);
+}
+
+@layer components {
+	.icon-btn {
+		display: inline-grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 0.5rem;
+		color: var(--fg-subtle);
+		transition:
+			background 0.15s,
+			color 0.15s;
+	}
+	.icon-btn:hover {
+		background: var(--surface-2);
+		color: var(--fg);
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		height: 2rem;
+		padding: 0 0.625rem;
+		border-radius: 999px;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: var(--fg-muted);
+		transition:
+			background 0.15s,
+			color 0.15s;
+	}
+	.chip:hover {
+		background: var(--surface-2);
+		color: var(--fg);
+	}
+
+	/* Settings: a card of rows, each a label on the left and its control on the right. */
+	.settings-heading {
+		padding: 0 0.25rem;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.025em;
+		text-transform: uppercase;
+		color: var(--fg-subtle);
+	}
+	.settings-card {
+		border: 1px solid var(--border);
+		border-radius: 1rem;
+		background: color-mix(in oklab, var(--surface) 60%, transparent);
+	}
+	.settings-row {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 3.75rem;
+		padding: 0.625rem 0.75rem 0.625rem 1rem;
+		font-size: 0.875rem;
+	}
+	.settings-row + .settings-row {
+		border-top: 1px solid var(--border);
+	}
+
+	.switch {
+		position: relative;
+		flex-shrink: 0;
+		width: 2.5rem;
+		height: 1.5rem;
+		border-radius: 9999px;
+		background: color-mix(in oklab, var(--fg) 16%, transparent);
+		transition: background-color 0.2s;
+	}
+	.switch[aria-checked='true'] {
+		background: var(--color-accent-2);
+	}
+	.switch::after {
+		content: '';
+		position: absolute;
+		top: 0.1875rem;
+		left: 0.1875rem;
+		width: 1.125rem;
+		height: 1.125rem;
+		border-radius: 9999px;
+		background: white;
+		box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+		transition: transform 0.2s;
+	}
+	.switch[aria-checked='true']::after {
+		transform: translateX(1rem);
+	}
+	.switch:disabled {
+		opacity: 0.5;
+	}
+
+	/* One of a few options, in a row with role="radiogroup". */
+	.choice {
+		height: 2rem;
+		padding: 0 0.75rem;
+		border: 1px solid var(--border);
+		border-radius: 0.625rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: var(--fg-muted);
+		transition:
+			background 0.15s,
+			color 0.15s,
+			border-color 0.15s;
+	}
+	.choice:hover {
+		color: var(--fg);
+	}
+	.choice[aria-checked='true'] {
+		color: var(--fg);
+		border-color: var(--color-accent-2);
+		background: color-mix(in oklab, var(--color-accent-2) 12%, transparent);
+	}
+
+	/* A time the user edits in place. */
+	.field {
+		height: 2rem;
+		padding: 0 0.625rem;
+		border: 1px solid var(--border);
+		border-radius: 0.625rem;
+		background: var(--bg);
+		font-size: 0.8125rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--fg);
+	}
+	.field:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 1px;
+	}
+}
+
+/* --------------------------------------------------------------- widgets */
+
+.widget-card {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 1.5rem;
+	background:
+		radial-gradient(
+			120% 80% at 100% 0%,
+			color-mix(in oklab, var(--color-accent-2) 7%, transparent),
+			transparent 60%
+		),
+		var(--surface);
+	box-shadow: 0 12px 32px -20px rgb(76 29 149 / 0.35);
+}
+
+.widget-card .widget-icon {
+	display: grid;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	flex-shrink: 0;
+	border-radius: 0.6rem;
+	color: var(--color-accent-2);
+	background: color-mix(in oklab, var(--color-accent-2) 13%, transparent);
+}
+
+.widget-card .badge {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 0.3rem;
+	height: 1.5rem;
+	padding: 0 0.55rem;
+	border-radius: 999px;
+	font-size: 0.68rem;
+	font-weight: 600;
+	color: var(--fg-muted);
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+}
+
+.widget-card .badge.official {
+	color: var(--success);
+	background: color-mix(in oklab, var(--success) 10%, transparent);
+	border-color: color-mix(in oklab, var(--success) 25%, transparent);
+}
+
+/* A card folded into a tile: a label, one big value, a line or two under it. */
+.widget-tile {
+	--tile-accent: var(--color-accent-2);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	height: 100%;
+	min-height: 8.75rem;
+	overflow: hidden;
+	padding: 0.7rem 0.8rem 0.75rem;
+	border: 1px solid var(--border);
+	border-radius: 1.25rem;
+	background:
+		radial-gradient(
+			120% 80% at 100% 0%,
+			color-mix(in oklab, var(--tile-accent) 8%, transparent),
+			transparent 60%
+		),
+		var(--surface);
+	box-shadow: 0 10px 26px -20px rgb(76 29 149 / 0.4);
+}
+
+.widget-tile .tile-label {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-width: 0;
+	/* Room for the expand icon. */
+	padding-right: 1.25rem;
+	font-size: 0.72rem;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--fg-muted);
+}
+.widget-tile .tile-label > svg {
+	flex-shrink: 0;
+	width: 0.8rem;
+	height: 0.8rem;
+	color: var(--tile-accent);
+}
+.widget-tile .tile-label > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.widget-tile .tile-hero {
+	font-size: 2rem;
+	font-weight: 300;
+	line-height: 1;
+	letter-spacing: -0.035em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.widget-tile .tile-foot {
+	margin-top: auto;
+	min-width: 0;
+	font-size: 0.7rem;
+	line-height: 1.35;
+	color: var(--fg-subtle);
+}
+.widget-tile .tile-foot > * {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+/* For wordy lines: two lines say more than one. */
+.widget-tile .tile-foot > .clamp {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	white-space: normal;
+}
+
+/* Narrow, a tile is its main column. Wide (the tile is its own container,
+   see Widgets.svelte), a side column shows what the width has room for. */
+.widget-tile .tile-main {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.3rem;
+	min-width: 0;
+}
+.widget-tile .tile-side {
+	display: none;
+}
+.widget-tile .tile-caption {
+	overflow: hidden;
+	/* Room for the expand icon. */
+	padding-right: 1.4rem;
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--fg-subtle);
+}
+/* One row of equal columns, as many as fit, stretched to fill it; the rest
+   wrap out of sight. */
+.widget-tile .tile-fit {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(var(--fit, 2.5rem), 1fr));
+	grid-template-rows: auto;
+	grid-auto-rows: 0;
+	row-gap: 0;
+	overflow: hidden;
+}
+@container tile (min-width: 18rem) {
+	.widget-tile:has(> .tile-side) {
+		flex-direction: row;
+		gap: 0.9rem;
+	}
+	.widget-tile:has(> .tile-side) > .tile-main {
+		flex: 0 0 8.75rem;
+	}
+	.widget-tile > .tile-side {
+		display: flex;
+		flex: 1 1 0;
+		flex-direction: column;
+		gap: 0.35rem;
+		min-width: 0;
+		padding-left: 0.9rem;
+		border-left: 1px solid color-mix(in oklab, currentColor 10%, transparent);
+	}
+	.widget-tile .tile-narrow {
+		display: none;
+	}
+}
+
+/* Folding and unfolding a card (Widgets.svelte): the tile or card keeps its
+   size, pinned top left, while the box around it grows or shrinks. */
+::view-transition-group(*.widget) {
+	animation-duration: 0.34s;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+	overflow: clip;
+	border-radius: 1.25rem;
+}
+::view-transition-old(*.widget),
+::view-transition-new(*.widget) {
+	height: 100%;
+	object-fit: none;
+	object-position: left top;
+}
+/* Out of the way early, so the two faces barely overlap. */
+::view-transition-old(*.widget) {
+	animation-duration: 0.16s;
+}
+/* The rest of the page moves at once instead of cross-fading. */
+html.widget-morph::view-transition-old(root),
+html.widget-morph::view-transition-new(root) {
+	animation: none;
+}
+
+/* ----------------------------------------------------------- code blocks */
+
+.code-block {
+	margin: 0.9em 0;
+	border: 1px solid var(--border);
+	border-radius: 0.875rem;
+	background: var(--surface);
+	overflow: hidden;
+}
+.code-block.bare {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+.code-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 2.25rem;
+	padding: 0 0.375rem 0 0.875rem;
+	border-bottom: 1px solid var(--border);
+}
+.code-lang {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--fg-subtle);
+	text-transform: lowercase;
+}
+.code-block pre {
+	margin: 0;
+	padding: 0.875rem 1rem;
+	overflow-x: auto;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	line-height: 1.65;
+	background: transparent !important;
+	tab-size: 4;
+}
+.code-block pre code {
+	font-family: inherit;
+	background: none;
+	padding: 0;
+	border: 0;
+	font-size: inherit;
+}
+.shiki,
+.shiki span {
+	color: var(--shiki-light);
+}
+@media (prefers-color-scheme: dark) {
+	.shiki,
+	.shiki span {
+		color: var(--shiki-dark);
+	}
+}
+.mermaid-svg {
+	display: flex;
+	justify-content: center;
+	padding: 1rem;
+	overflow-x: auto;
+	background: var(--bg);
+}
+.mermaid-svg svg {
+	max-width: 100%;
+	height: auto;
+}
+
+/* -------------------------------------------------------------- markdown */
+
+.md {
+	font-size: 0.975rem;
+	line-height: 1.72;
+	overflow-wrap: anywhere;
+}
+.md > :first-child {
+	margin-top: 0;
+}
+.md > :last-child {
+	margin-bottom: 0;
+}
+.md p,
+.md ul,
+.md ol,
+.md blockquote,
+.md .md-table,
+.md .markdown-alert,
+.md details {
+	margin: 0.75em 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+	margin: 1.4em 0 0.5em;
+	font-weight: 650;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+	color: var(--fg);
+}
+.md h1 {
+	font-size: 1.6em;
+}
+.md h2 {
+	font-size: 1.35em;
+}
+.md h3 {
+	font-size: 1.15em;
+}
+.md h4,
+.md h5,
+.md h6 {
+	font-size: 1em;
+}
+.md h1:first-child,
+.md h2:first-child {
+	background: var(--grad);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.md a {
+	color: var(--color-accent-2);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in oklab, var(--color-accent-2) 35%, transparent);
+	text-underline-offset: 3px;
+	transition: text-decoration-color 0.15s;
+}
+.md a:hover {
+	text-decoration-color: currentColor;
+}
+@media (prefers-color-scheme: dark) {
+	.md a {
+		color: #a5b4fc;
+	}
+}
+.md strong {
+	font-weight: 650;
+	color: var(--fg);
+}
+.md ul,
+.md ol {
+	padding-left: 1.5em;
+}
+.md ul {
+	list-style: disc;
+}
+.md ol {
+	list-style: decimal;
+}
+.md li {
+	margin: 0.3em 0;
+	padding-left: 0.2em;
+}
+.md li::marker {
+	color: var(--fg-subtle);
+}
+.md ol > li::marker {
+	font-variant-numeric: tabular-nums;
+}
+.md li > ul,
+.md li > ol {
+	margin: 0.25em 0;
+}
+.md li:has(> input[type='checkbox']) {
+	list-style: none;
+	margin-left: -1.35em;
+}
+.md input[type='checkbox'] {
+	accent-color: var(--color-accent-2);
+	margin-right: 0.45em;
+	vertical-align: -0.1em;
+}
+.md blockquote {
+	padding: 0.1em 1em;
+	border-left: 3px solid transparent;
+	border-image: var(--grad) 1;
+	color: var(--fg-muted);
+}
+.md hr {
+	margin: 1.75em 0;
+	border: 0;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+.md :not(pre) > code {
+	padding: 0.15em 0.4em;
+	border: 1px solid var(--border);
+	border-radius: 0.4em;
+	background: var(--surface);
+	font-family: var(--font-mono);
+	font-size: 0.85em;
+}
+.md img {
+	max-width: 100%;
+	border-radius: 0.75rem;
+}
+.md .md-table {
+	overflow-x: auto;
+	border: 1px solid var(--border);
+	border-radius: 0.875rem;
+}
+.md table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
+}
+.md th {
+	background: var(--surface);
+	font-weight: 600;
+}
+.md th:not([align]) {
+	text-align: left;
+}
+.md th,
+.md td {
+	padding: 0.55em 0.9em;
+	border-bottom: 1px solid var(--border);
+	white-space: nowrap;
+}
+.md td {
+	white-space: normal;
+	min-width: 6rem;
+}
+.md tr:last-child td {
+	border-bottom: 0;
+}
+.md tbody tr:hover {
+	background: color-mix(in oklab, var(--surface) 60%, transparent);
+}
+.md .katex-display {
+	margin: 1em 0;
+	padding: 0.25em 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+.md .katex {
+	font-size: 1.08em;
+}
+.md kbd {
+	padding: 0.1em 0.45em;
+	border: 1px solid var(--border-strong);
+	border-bottom-width: 2px;
+	border-radius: 0.35em;
+	font-family: var(--font-mono);
+	font-size: 0.8em;
+}
+.md mark {
+	padding: 0 0.2em;
+	border-radius: 0.25em;
+	background: color-mix(in oklab, var(--color-accent-4) 35%, transparent);
+	color: inherit;
+}
+.md details {
+	padding: 0.5em 0.9em;
+	border: 1px solid var(--border);
+	border-radius: 0.75rem;
+}
+.md summary {
+	cursor: pointer;
+	font-weight: 550;
+}
+
+/* Footnotes (marked-footnote) */
+.md .footnotes {
+	margin-top: 2em;
+	padding-top: 0.75em;
+	border-top: 1px solid var(--border);
+	font-size: 0.875em;
+	color: var(--fg-muted);
+}
+.md .footnotes h2 {
+	font-size: 0.9em;
+	margin-top: 0;
+	-webkit-text-fill-color: initial;
+	background: none;
+	color: var(--fg-subtle);
+}
+.md sup a[data-footnote-ref] {
+	text-decoration: none;
+	font-weight: 600;
+	padding: 0 0.1em;
+}
+
+/* GitHub alerts (marked-alert) */
+.md .markdown-alert {
+	--alert: var(--color-accent-2);
+	padding: 0.6em 1em;
+	border: 1px solid color-mix(in oklab, var(--alert) 30%, transparent);
+	border-left-width: 3px;
+	border-left-color: var(--alert);
+	border-radius: 0.75rem;
+	background: color-mix(in oklab, var(--alert) 7%, transparent);
+}
+.md .markdown-alert-title {
+	display: flex;
+	align-items: center;
+	gap: 0.45em;
+	margin: 0 0 0.25em;
+	font-weight: 600;
+	color: var(--alert);
+}
+.md .markdown-alert-title svg {
+	fill: currentColor;
+}
+.md .markdown-alert > :last-child {
+	margin-bottom: 0;
+}
+.md .markdown-alert-tip {
+	--alert: var(--success);
+}
+.md .markdown-alert-important {
+	--alert: var(--color-accent-3);
+}
+.md .markdown-alert-warning {
+	--alert: var(--warning);
+}
+.md .markdown-alert-caution {
+	--alert: var(--danger);
+}
+
+/* Streaming caret after the last block */
+.md.streaming > :last-child::after {
+	content: '';
+	display: inline-block;
+	width: 0.55em;
+	height: 0.55em;
+	margin-left: 0.3em;
+	border-radius: 999px;
+	background: var(--grad);
+	vertical-align: 0.05em;
+	animation: pulse 1s ease-in-out infinite;
+}
+.md.streaming > .code-block:last-child::after,
+.md.streaming > .md-table:last-child::after,
+.md.streaming > ul:last-child::after,
+.md.streaming > ol:last-child::after {
+	display: none;
+}
+@keyframes pulse {
+	50% {
+		opacity: 0.35;
+		transform: scale(0.8);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

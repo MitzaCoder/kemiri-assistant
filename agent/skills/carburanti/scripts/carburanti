@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# carburanti — skill wrapper: builds the Go CLI for this OS/CPU on first use (and
+# whenever the sources change), then runs it. Requires Go on the PATH.
+# CGO_ENABLED=0 keeps the binary static: no libc or other system libraries.
+set -euo pipefail
+
+SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BIN="${KEMIRI_ASSISTANT_SKILL_CACHE:-$SKILL_DIR/bin}/$(uname -s)-$(uname -m)/carburanti"
+
+stale=0
+[[ -x "$BIN" ]] || stale=1
+for src in "$SKILL_DIR"/*.go "$SKILL_DIR"/*.pem "$SKILL_DIR"/go.mod; do
+  [[ "$src" -nt "$BIN" ]] && stale=1
+done
+
+if ((stale)); then
+  if ! command -v go >/dev/null; then
+    echo "carburanti: Go is required to build the CLI (nix: pkgs.go, macOS: brew install go)" >&2
+    exit 1
+  fi
+  echo "carburanti: building CLI (go build)…" >&2
+  mkdir -p "$(dirname "$BIN")"
+  # Build to a temporary name so concurrent runs never exec a half-written binary.
+  (cd "$SKILL_DIR" && CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o "$BIN.tmp.$$" .) >&2
+  mv -f "$BIN.tmp.$$" "$BIN"
+fi
+
+exec "$BIN" "$@"

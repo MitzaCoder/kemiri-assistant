@@ -1,0 +1,44 @@
+abi <abi/4.0>,
+#include <tunables/global>
+
+profile kemiri-assistant flags=(attach_disconnected,mediate_deleted) {
+  file,
+  network inet,
+  network inet6,
+  network netlink,
+  unix,
+  signal (receive),
+  signal (send) peer=kemiri-assistant,
+  ptrace (read,readby) peer=kemiri-assistant,
+  # No capabilities in the container. These apply inside new user namespaces.
+  # The bwrap parent probes these two capabilities but does not need them.
+  deny capability sys_ptrace,
+  deny capability dac_override,
+  userns,
+  capability sys_admin,
+  capability sys_resource,
+  capability setpcap,
+
+  # Only the staging locations used by Debian bubblewrap, not arbitrary mounts.
+  mount options=(rw, silent, rslave) -> /,
+  mount fstype=tmpfs -> /tmp/,
+  mount fstype=tmpfs -> /newroot/**,
+  mount fstype=proc -> /newroot/proc/,
+  mount fstype=devpts -> /newroot/dev/pts/,
+  mount options=(rw, rbind) -> /tmp/newroot/,
+  mount options=(rw, rbind) -> /proc/,
+  mount options=(rw, rbind) -> /newroot/**,
+  remount /newroot/**,
+  mount options=(rw, silent, rprivate) -> /oldroot/,
+  umount /oldroot/,
+  umount /,
+  pivot_root oldroot=/tmp/oldroot/ /tmp/,
+  pivot_root oldroot=/newroot/ /newroot/,
+  # Keep kernel interfaces protected even without Docker system path masks.
+  deny /sys/** wklx,
+  deny /sys/firmware/** r,
+  deny /proc/{sysrq-trigger,kcore} rwklx,
+  deny /proc/* w,
+  deny /proc/sys/[^u]** w,
+  deny /proc/sys/user/[^m]** w,
+}

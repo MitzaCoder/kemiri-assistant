@@ -1,0 +1,44 @@
+#!/bin/sh
+# Run from the root of the NEW, colocated public checkout before adding remotes.
+set -eu
+umask 077
+# Root-relative paths keep colocated publishing copies self-contained.
+[ -d .git ] || { echo 'Run from the root of a colocated repository.' >&2; exit 1; }
+dir=.git/publication-guard
+if old=$(git config core.hooksPath) && [ "$old" != "$dir" ]; then
+    echo 'Existing hooks path: integrate the publication guard manually.' >&2
+    exit 1
+fi
+if [ -x "$(git rev-parse --git-common-dir)/hooks/pre-push" ]; then
+    echo 'Existing pre-push hook: integrate the publication guard manually.' >&2
+    exit 1
+fi
+# Resolve dependencies once, and verify that the list is present and private.
+scripts/check-publication.py --private --pre-push </dev/null
+mkdir -p "$dir"
+cp scripts/check-publication.py "$dir/"
+cat >"$dir/pre-push" <<'EOF'
+#!/bin/sh
+set -eu
+exec uv run --offline --script "$(dirname "$0")/check-publication.py" --private --pre-push
+EOF
+cat >"$dir/verified-git" <<'EOF'
+#!/usr/bin/env python3
+"""jj disables Git hooks. Require the installed hook even if hooksPath changes."""
+import os
+from pathlib import Path
+import sys
+
+args = sys.argv[1:]
+if 'push' in args:
+    hooks = Path(__file__).resolve().parent
+    if not os.access(hooks / 'pre-push', os.X_OK):
+        sys.exit('Publication blocked: missing pre-push hook.')
+    index = args.index('push')
+    args[index:index+1] = ['-c', f'core.hooksPath={hooks}', 'push', '--verify']
+    args = ['--verify' if arg == '--no-verify' else arg for arg in args]
+os.execvp('git', ['git', *args])
+EOF
+chmod 700 "$dir/pre-push" "$dir/verified-git"
+git config --local core.hooksPath "$dir"
+jj config set --repo git.executable-path "$dir/verified-git"

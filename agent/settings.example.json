@@ -1,0 +1,7 @@
+{
+	"defaultTools": ["+codemode"],
+	"compaction": {
+		"enabled": true,
+		"reserveTokens": 32768
+	}
+}

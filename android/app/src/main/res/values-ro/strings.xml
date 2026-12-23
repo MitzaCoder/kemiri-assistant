@@ -1,0 +1,115 @@
+<resources>
+    <string name="md_footnotes">Note de subsol</string>
+    <string name="server">Server</string>
+    <string name="server_hint">Unde merg apelurile acum, după descrierea serverului. Ca să folosești alt server, împerechează din nou telefonul.</string>
+    <string name="server_unpaired">Încă neîmperecheat. Împerechează telefonul cu un link de la server.</string>
+    <string name="offline_title">Nu pot ajunge la Kemiri Assistant</string>
+    <string name="push_channel">Răspunsuri și întrebări</string>
+    <string name="push_channel_description">Când un răspuns e gata, %1$s are nevoie de un răspuns sau te întreabă ce mai faci cât ești plecat.</string>
+    <string name="settings_location_blocked_app">Blocată: permite locația pentru Kemiri Assistant din setările Android</string>
+    <string name="settings_location_open">Deschide setările</string>
+    <string name="settings_phone_hint">Trimite notificările pe care le arată telefonul la serverul tău Kemiri Assistant, ca %1$s să poată răspunde la „ce am ratat?”. Se păstrează acolo 30 de zile. Media, navigația și notificările lui Kemiri Assistant nu se trimit.</string>
+    <string name="settings_phone_use">Trimite notificările</string>
+    <string name="settings_phone_on">Pornit: se trimit pe măsură ce vin</string>
+    <string name="settings_phone_off">Oprit</string>
+    <string name="settings_phone_no_access">Are nevoie de acces la notificări din setările Android</string>
+    <string name="settings_phone_allow">Permite accesul</string>
+    <plurals name="settings_phone_pending">
+        <item quantity="one">%1$d așteaptă să fie trimisă</item>
+        <item quantity="few">%1$d așteaptă să fie trimise</item>
+        <item quantity="other">%1$d așteaptă să fie trimise</item>
+    </plurals>
+    <string name="settings_phone_failed">Nu s-au putut trimite (%1$s); încerc din nou.</string>
+    <string name="settings_phone_connecting">Se conectează la notificările Android…</string>
+    <string name="settings_phone_disconnected">Android nu mai transmite notificările, așa că unele se pierd. Kemiri Assistant încearcă din nou la fiecare 15 minute; dacă durează, oprește și repornește accesul lui Kemiri Assistant la notificări.</string>
+    <string name="settings_phone_reconnect">Reconectează</string>
+    <string name="settings_phone_restricted">Dacă Android nu te lasă să pornești comutatorul pentru Kemiri Assistant, deschide informațiile aplicației Kemiri Assistant, apasă ⋮ și alege „Permite setările restricționate”.</string>
+    <string name="push_reply">Răspunde</string>
+    <string name="push_reply_hint">Răspuns pentru %1$s</string>
+    <string name="push_reply_sending">Se trimite…</string>
+    <string name="push_reply_sent">Trimis</string>
+    <string name="push_reply_failed">Nu s-a putut trimite: %1$s</string>
+    <string name="push_reminder_failed">Nu s-a putut: %1$s</string>
+    <string name="push_question_hidden">O întrebare așteaptă răspunsul tău</string>
+    <string name="push_question_failed">Nu s-a putut răspunde: %1$s</string>
+    <string name="settings_notifications_blocked_app">Blocate: permite notificările pentru Kemiri Assistant în setările Android</string>
+    <string name="settings_notifications_unsupported_app">Instalează și deschide ntfy sau alt distribuitor UnifiedPush, apoi revino aici.</string>
+    <string name="push_distributor_failed">Verifică distribuitorul UnifiedPush și încearcă din nou.</string>
+    <string name="refresh">Reîncarcă</string>
+    <string name="tickets_offline">Fără internet: biletele salvate pe telefon.</string>
+    <string name="tickets_channel">Bilete de tren</string>
+    <string name="tickets_channel_description">Înainte să plece trenul, biletul cu codul de arătat controlorului.</string>
+    <string name="tickets_notification_title">%1$s pleacă la %2$s</string>
+    <string name="tickets_notification_text">%1$s → %2$s · arată codul controlorului</string>
+    <string name="push_reply_queued">Fără rețea: se trimite când revine</string>
+    <!-- Tapping the name of the chat being read aloud, in the bar shown elsewhere in the app. -->
+    <string name="speech_open">Deschide conversația</string>
+    <!-- The notification channel of a reply playing (speech/SpeechService.kt). -->
+    <string name="speech_channel">Răspunsuri citite cu voce tare</string>
+    <!-- Reminders page: section and row disclosure, and the editor's source list. -->
+    <string name="a11y_expanded">Extins</string>
+    <string name="a11y_collapsed">Restrâns</string>
+    <string name="reminders_review_toggle">Arată sau ascunde sugestiile</string>
+    <string name="reminders_upcoming_toggle">Arată sau ascunde mementourile care urmează</string>
+    <string name="reminder_sources_more">și încă %1$d</string>
+    <!-- The guard dialog of a child subagent's question: which child asked. -->
+    <string name="guard_from_subagent">Întrebare de la %1$s „%2$s”</string>
+    <!-- Artifacts (docs/ARTIFACTS.md): the list, the viewer and its approvals. -->
+    <string name="artifacts">Artefacte</string>
+    <string name="artifacts_intro">Pagini făcute de %1$s pentru tine.</string>
+    <string name="artifacts_offline">Fără internet: artefactele salvate pe telefon.</string>
+    <string name="artifacts_empty">Încă niciun artefact.</string>
+    <string name="artifact_not_built">Încă neconstruit</string>
+    <string name="artifact_built">Construit</string>
+    <string name="artifact_build_failed">Construirea a eșuat</string>
+    <string name="artifact_needs_approval">Așteaptă aprobarea ta</string>
+    <string name="artifact_open_chat">Deschide conversația</string>
+    <string name="artifact_approvals_title">Permiți acest artefact?</string>
+    <string name="artifact_approvals_body">Pagina cere accesul la aceste gazde. Serverul face cererea; pagina nu-ți vede niciodată conexiunea.</string>
+    <string name="artifact_host">Gazdă</string>
+    <string name="artifact_refresh_allow">Reîmprospătarea programată</string>
+    <string name="artifact_refresh_script">Script</string>
+    <string name="artifact_refresh_prompt">Instrucțiune</string>
+    <string name="artifact_refresh_truncated">Afișat trunchiat.</string>
+    <string name="artifact_allow">Permite</string>
+    <string name="artifact_not_now">Nu acum</string>
+    <string name="artifact_approve">Verifică</string>
+    <string name="artifact_open_link_title">Deschizi acest link?</string>
+    <string name="artifact_open">Deschide</string>
+    <string name="artifact_always_allow">Permite mereu %1$s</string>
+    <string name="artifact_cancel">Anulează</string>
+    <string name="artifact_errors">Pagina a raportat erori.</string>
+    <string name="artifact_runtime_errors">Pagina a raportat %1$d erori.</string>
+    <string name="artifact_webview_failed">Pagina nu a putut fi afișată.</string>
+    <string name="artifact_open_failed">Fișierul nu a putut fi deschis.</string>
+    <!-- Ecranul de împerechere (AUTH.md): un link, schimbul lui, și de ce a eșuat. -->
+    <string name="auth_expired">Sesiunea s-a încheiat. Împerechează din nou telefonul.</string>
+    <string name="auth_pair_title">Împerechează telefonul</string>
+    <string name="auth_pair_hint">Deschide linkul de împerechere pe care serverul îl arată ca un cod QR — camera telefonului îl deschide — sau lipește-l aici.</string>
+    <string name="auth_pair_link">Link de împerechere</string>
+    <string name="auth_pair">Împerechează</string>
+    <string name="auth_pairing">Se împerechează…</string>
+    <string name="auth_pair_leave">Nu acum</string>
+    <string name="auth_pair_source">Linkurile de împerechere vin de la server, sau de la un dispozitiv deja împerecheat cu el. Doar proprietarul poate împerechea un telefon.</string>
+    <string name="auth_pair_none">Niciun server</string>
+    <string name="auth_pair_bad_link">Asta nu pare un link de împerechere.</string>
+    <string name="auth_pair_insecure">Împerecherea cere adresa https a serverului, nu una http sau de pe telefon. Fă un link nou.</string>
+    <string name="auth_pair_unreachable">Serverul nu răspunde. E pornit, și e telefonul în rețeaua lui?</string>
+    <string name="auth_pair_wrong_server">Adresa răspunde ca un alt server, așa că nu i s-a trimis nimic. E corectă adresa din link?</string>
+    <string name="auth_pair_refused">Linkul a fost deja folosit sau a expirat. Fă altul.</string>
+    <string name="auth_pair_rate_limited">Prea multe încercări. Așteaptă un minut și încearcă din nou.</string>
+    <string name="auth_pair_no_session">Serverul a primit linkul, dar nu a autentificat telefonul.</string>
+    <!-- Despre: versiunea și notificările terțe (scripts/notices.mjs). -->
+    <string name="settings_about">Despre</string>
+    <string name="settings_version">Versiune</string>
+    <string name="settings_licences">Licențe open-source</string>
+    <string name="settings_licences_hint">Programele și resursele terțe din aplicație, cu textele licențelor.</string>
+    <string name="settings_open">Deschide</string>
+    <string name="licences_obligations">Licențe cu obligații suplimentare</string>
+    <string name="licences_unavailable">Notificările nu au putut fi citite.</string>
+    <plurals name="licences_components">
+        <item quantity="one">%1$d component</item>
+        <item quantity="few">%1$d componente</item>
+        <item quantity="other">%1$d de componente</item>
+    </plurals>
+</resources>

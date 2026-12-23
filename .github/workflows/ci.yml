@@ -1,0 +1,41 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Prepare tools
+        run: |
+          npm install --global bun@1.4.4
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37' 'build-tools;37.0.0'
+          apt-get download bubblewrap
+          dpkg-deb -x bubblewrap_*.deb "$RUNNER_TEMP/tools"
+          echo "$RUNNER_TEMP/tools/usr/bin" >> "$GITHUB_PATH"
+      - name: Build web
+        working-directory: web
+        run: |
+          bun install --frozen-lockfile
+          BETTER_AUTH_SECRET="$(node -p 'crypto.randomBytes(32).toString("hex")')" \
+            DATABASE_URL="$RUNNER_TEMP/build.db" KEMIRI_ASSISTANT_PUBLIC_URLS=http://localhost:3000 bun run build
+      - name: Server and web
+        working-directory: web
+        run: |
+          bun run test:unit -- --run --project server
+          bun run check
+          bun run lint
+      - run: bun test cli
+      - name: Skills
+        run: |
+          for mod in agent/skills/*/go.mod; do (cd "${mod%/*}" && go test ./...); done
+      - run: ./gradlew testDebugUnitTest
+        working-directory: android
+      - run: node scripts/notices.mjs --check

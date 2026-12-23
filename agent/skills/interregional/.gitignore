@@ -1,0 +1,4 @@
+# Per-platform builds made by scripts/irc; never commit binaries.
+/bin/
+# `go build` without -o drops the binary here.
+/irc

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12 and newer read `data_extraction_rules.xml`; this is the same
+  exclusion for the backup rules older versions understand. The owner's
+  session (data/Session.kt) is never restored onto another phone.
+-->
+<full-backup-content>
+    <exclude domain="file" path="datastore/session.preferences_pb" />
+</full-backup-content>

@@ -1,0 +1,46 @@
+# Machine-specific notes and credentials, anywhere in the checkout.
+*.local.md
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.test
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+
+# Kemiri Assistant box: runtime state pi keeps in its agent dir
+/agent/sessions/
+/agent/workspace/
+/agent/auth.json
+/agent/allow-host-tools
+/agent/models-store.json
+/agent/npm/
+/agent/tmp/
+/agent/bin/
+/agent/*.log
+/agent/location/
+/agent/apps/
+/agent/artifacts/
+/agent/subagents/
+/agent/chats/
+/agent/sync/
+/agent/model-uses.db*
+/agent/voices/
+
+# The box's own configuration: the repository tracks the examples, and the app
+# makes the real files from them when they are absent.
+/agent/assistant-name*
+/agent/settings.json
+/agent/models.json
+.*-skill-accounts/
+/agent/notes-folder*
+/agent/*.json.setup-*

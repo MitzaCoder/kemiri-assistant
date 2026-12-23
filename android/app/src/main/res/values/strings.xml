@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name" translatable="false">Kemiri Assistant</string>
+    <!-- Android-only strings; the rest come from the web app (strings_web.xml). -->
+    <string name="md_footnotes">Footnotes</string>
+    <string name="server">Server</string>
+    <string name="server_hint">The route calls go to now, from the server\'s own description. Pair this phone again to use another server.</string>
+    <string name="server_unpaired">Not paired yet. Pair this phone with a link from the server.</string>
+    <string name="offline_title">Can\'t reach Kemiri Assistant</string>
+    <string name="push_channel">Replies and questions</string>
+    <string name="push_channel_description">When a reply is ready, %1$s needs an answer or checks in while you are away.</string>
+    <string name="settings_location_blocked_app">Blocked: allow location for Kemiri Assistant in Android\'s settings</string>
+    <string name="settings_location_open">Open settings</string>
+    <string name="settings_phone_hint">Send the notifications this phone shows to your Kemiri Assistant server, so %1$s can answer “what did I miss?”. They are kept there for 30 days. Media, navigation and Kemiri Assistant\'s own are not sent.</string>
+    <string name="settings_phone_use">Send notifications</string>
+    <string name="settings_phone_on">On: sent as they come</string>
+    <string name="settings_phone_off">Off</string>
+    <string name="settings_phone_no_access">Needs notification access in Android\'s settings</string>
+    <string name="settings_phone_allow">Allow access</string>
+    <plurals name="settings_phone_pending">
+        <item quantity="one">%1$d waiting to be sent</item>
+        <item quantity="other">%1$d waiting to be sent</item>
+    </plurals>
+    <string name="settings_phone_failed">Couldn\'t send (%1$s); trying again.</string>
+    <string name="settings_phone_connecting">Connecting to Android\'s notifications…</string>
+    <string name="settings_phone_disconnected">Android isn\'t passing notifications on, so some are missed. Kemiri Assistant tries again every 15 minutes; if it lasts, turn notification access for Kemiri Assistant off and on again.</string>
+    <string name="settings_phone_reconnect">Reconnect</string>
+    <string name="settings_phone_restricted">If Android greys out the switch for Kemiri Assistant, open Kemiri Assistant\'s app info, tap ⋮ and choose “Allow restricted settings”.</string>
+    <string name="push_reply">Reply</string>
+    <string name="push_reply_hint">Reply to %1$s</string>
+    <string name="push_reply_sending">Sending…</string>
+    <string name="push_reply_sent">Sent</string>
+    <string name="push_reply_failed">Couldn\'t send: %1$s</string>
+    <string name="push_reminder_failed">Couldn\'t do it: %1$s</string>
+    <string name="push_question_hidden">A question waits for your answer</string>
+    <string name="push_question_failed">Couldn\'t answer: %1$s</string>
+    <string name="settings_notifications_blocked_app">Blocked: allow notifications for Kemiri Assistant in Android\'s settings</string>
+    <string name="settings_notifications_unsupported_app">Install and open ntfy or another UnifiedPush distributor, then return here.</string>
+    <string name="push_distributor_failed">Check the UnifiedPush distributor and try again.</string>
+    <string name="refresh">Refresh</string>
+    <string name="tickets_offline">Offline: the tickets saved on this phone.</string>
+    <string name="tickets_channel">Train tickets</string>
+    <string name="tickets_channel_description">Before a train leaves, its ticket with the code to show the conductor.</string>
+    <string name="tickets_notification_title">%1$s leaves at %2$s</string>
+    <string name="tickets_notification_text">%1$s → %2$s · show the code to the conductor</string>
+    <string name="push_reply_queued">Offline: sends when the network is back</string>
+    <!-- Tapping the name of the chat being read aloud, in the bar shown elsewhere in the app. -->
+    <string name="speech_open">Open the chat</string>
+    <!-- The notification channel of a reply playing (speech/SpeechService.kt). -->
+    <string name="speech_channel">Replies read aloud</string>
+    <!-- Reminders page: section and row disclosure, and the editor's source list. -->
+    <string name="a11y_expanded">Expanded</string>
+    <string name="a11y_collapsed">Collapsed</string>
+    <string name="reminders_review_toggle">Show or hide suggestions</string>
+    <string name="reminders_upcoming_toggle">Show or hide upcoming reminders</string>
+    <string name="reminder_sources_more">and %1$d more</string>
+    <!-- The guard dialog of a child subagent's question: which child asked. -->
+    <string name="guard_from_subagent">Asked by %1$s “%2$s”</string>
+    <!-- Artifacts (docs/ARTIFACTS.md): the list, the viewer and its approvals. -->
+    <string name="artifacts">Artifacts</string>
+    <string name="artifacts_intro">Pages %1$s built for you.</string>
+    <string name="artifacts_offline">Offline: the artifacts saved on this phone.</string>
+    <string name="artifacts_empty">No artifacts yet.</string>
+    <string name="artifact_not_built">Not built yet</string>
+    <string name="artifact_built">Built</string>
+    <string name="artifact_build_failed">Build failed</string>
+    <string name="artifact_needs_approval">Needs your approval</string>
+    <string name="artifact_open_chat">Open chat</string>
+    <string name="artifact_approvals_title">Allow this artifact?</string>
+    <string name="artifact_approvals_body">The page asks to reach these hosts. The server makes the request; the page never sees your connection.</string>
+    <string name="artifact_host">Host</string>
+    <string name="artifact_refresh_allow">Its scheduled refresh</string>
+    <string name="artifact_refresh_script">Script</string>
+    <string name="artifact_refresh_prompt">Prompt</string>
+    <string name="artifact_refresh_truncated">Shown cut short.</string>
+    <string name="artifact_allow">Allow</string>
+    <string name="artifact_not_now">Not now</string>
+    <string name="artifact_approve">Review</string>
+    <string name="artifact_open_link_title">Open this link?</string>
+    <string name="artifact_open">Open</string>
+    <string name="artifact_always_allow">Always allow %1$s</string>
+    <string name="artifact_cancel">Cancel</string>
+    <string name="artifact_errors">The page reported errors.</string>
+    <string name="artifact_runtime_errors">The page reported %1$d error(s).</string>
+    <string name="artifact_webview_failed">The page couldn’t be shown.</string>
+    <string name="artifact_open_failed">The file couldn’t be opened.</string>
+    <!-- The pairing screen (AUTH.md): a link, its exchange, and why one failed. -->
+    <string name="auth_expired">The session ended. Pair this phone again.</string>
+    <string name="auth_pair_title">Pair this phone</string>
+    <string name="auth_pair_hint">Open the pairing link the server shows as a QR code — the phone\'s camera will — or paste it here.</string>
+    <string name="auth_pair_link">Pairing link</string>
+    <string name="auth_pair">Pair</string>
+    <string name="auth_pairing">Pairing…</string>
+    <string name="auth_pair_leave">Not now</string>
+    <string name="auth_pair_source">Pairing links come from the server, or from a device already paired with it. Only its owner can pair a phone.</string>
+    <string name="auth_pair_none">No server</string>
+    <string name="auth_pair_bad_link">That doesn\'t look like a pairing link.</string>
+    <string name="auth_pair_insecure">Pairing needs the server\'s https address, not a plain-http or on-phone one. Make a new link.</string>
+    <string name="auth_pair_unreachable">Couldn\'t reach the server. Is it running, and is this phone on its network?</string>
+    <string name="auth_pair_wrong_server">That address answers as another server, so nothing was sent to it. Is the address in the link right?</string>
+    <string name="auth_pair_refused">That link was used already or has expired. Make a new one.</string>
+    <string name="auth_pair_rate_limited">Too many tries. Wait a minute and try again.</string>
+    <string name="auth_pair_no_session">The server took the link but did not sign this phone in.</string>
+    <!-- About: the version and the third-party notices (scripts/notices.mjs). -->
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_licences">Open-source licences</string>
+    <string name="settings_licences_hint">The third-party software and assets in this app, with their license texts.</string>
+    <string name="settings_open">Open</string>
+    <string name="licences_obligations">Licenses with extra obligations</string>
+    <string name="licences_unavailable">The notices could not be read.</string>
+    <plurals name="licences_components">
+        <item quantity="one">%1$d component</item>
+        <item quantity="other">%1$d components</item>
+    </plurals>
+</resources>

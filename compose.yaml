@@ -1,0 +1,24 @@
+services:
+  assistant:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 40s
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./docker/seccomp.json
+      - systempaths=unconfined
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      KEMIRI_ASSISTANT_PUBLIC_URLS: ${KEMIRI_ASSISTANT_PUBLIC_URLS:-http://localhost:${PORT:-3000}}
+      KEMIRI_ASSISTANT_TIME_ZONE: ${KEMIRI_ASSISTANT_TIME_ZONE:-UTC}
+    volumes:
+      - state:/data
+      - ${NOTES_DIR:-notes}:/notes
+volumes:
+  state:
+  notes:

@@ -1,0 +1,1547 @@
+[
+	{
+		"type": "train.journeys",
+		"source": "cfr",
+		"from": "Stejarii",
+		"to": "Poiana Mării",
+		"date": "2026-09-25",
+		"journeys": [
+			{
+				"dep": "2026-09-25T05:22",
+				"arr": "2026-09-25T09:42",
+				"from": "Stejarii",
+				"to": "Poiana Mării",
+				"duration_min": 260,
+				"changes": 1,
+				"legs": [
+					{
+						"rank": "IR",
+						"number": "16536",
+						"operator": "Interregional Călători",
+						"from": "Stejarii",
+						"to": "Plaiul Nou",
+						"dep": "2026-09-25T05:22",
+						"arr": "2026-09-25T06:50"
+					},
+					{
+						"rank": "IRC",
+						"number": "16083",
+						"operator": "CFR Călători",
+						"from": "Plaiul Nou",
+						"to": "Poiana Mării",
+						"dep": "2026-09-25T07:30",
+						"arr": "2026-09-25T09:42"
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T05:43",
+				"arr": "2026-09-25T10:25",
+				"from": "Stejarii",
+				"to": "Poiana Mării",
+				"duration_min": 282,
+				"changes": 1,
+				"legs": [
+					{
+						"rank": "IR",
+						"number": "1628",
+						"operator": "CFR Călători",
+						"from": "Stejarii",
+						"to": "Plaiul Nou",
+						"dep": "2026-09-25T05:43",
+						"arr": "2026-09-25T07:16"
+					},
+					{
+						"rank": "R-E",
+						"number": "11081",
+						"operator": "Regio Călători",
+						"from": "Plaiul Nou",
+						"to": "Poiana Mării",
+						"dep": "2026-09-25T08:03",
+						"arr": "2026-09-25T10:25"
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T05:59",
+				"arr": "2026-09-25T10:25",
+				"from": "Stejarii",
+				"to": "Poiana Mării",
+				"duration_min": 266,
+				"changes": 1,
+				"legs": [
+					{
+						"rank": "R-E",
+						"number": "11028",
+						"operator": "Regio Călători",
+						"from": "Stejarii",
+						"to": "Plaiul Nou",
+						"dep": "2026-09-25T05:59",
+						"arr": "2026-09-25T07:49"
+					},
+					{
+						"rank": "R-E",
+						"number": "11081",
+						"operator": "Regio Călători",
+						"from": "Plaiul Nou",
+						"to": "Poiana Mării",
+						"dep": "2026-09-25T08:03",
+						"arr": "2026-09-25T10:25"
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T06:27",
+				"arr": "2026-09-25T10:33",
+				"from": "Stejarii",
+				"to": "Poiana Mării",
+				"duration_min": 246,
+				"changes": 1,
+				"legs": [
+					{
+						"rank": "R-E",
+						"number": "11632",
+						"operator": "Softrans",
+						"from": "Stejarii",
+						"to": "Plaiul Nou",
+						"dep": "2026-09-25T06:27",
+						"arr": "2026-09-25T07:56"
+					},
+					{
+						"rank": "IR",
+						"number": "1581",
+						"operator": "CFR Călători",
+						"from": "Plaiul Nou",
+						"to": "Poiana Mării",
+						"dep": "2026-09-25T08:17",
+						"arr": "2026-09-25T10:33"
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T07:05",
+				"arr": "2026-09-25T11:20",
+				"from": "Stejarii",
+				"to": "Poiana Mării",
+				"duration_min": 255,
+				"changes": 1,
+				"legs": [
+					{
+						"rank": "R-E",
+						"number": "11030",
+						"operator": "Regio Călători",
+						"from": "Stejarii",
+						"to": "Plaiul Nou",
+						"dep": "2026-09-25T07:05",
+						"arr": "2026-09-25T08:58"
+					},
+					{
+						"rank": "IC",
+						"number": "538",
+						"operator": "CFR Călători",
+						"from": "Plaiul Nou",
+						"to": "Poiana Mării",
+						"dep": "2026-09-25T09:19",
+						"arr": "2026-09-25T11:20"
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T08:43",
+				"arr": "2026-09-25T12:53",
+				"from": "Stejarii",
+				"to": "Poiana Mării",
+				"duration_min": 250,
+				"changes": 0,
+				"legs": [
+					{
+						"rank": "IR",
+						"number": "1630",
+						"operator": "CFR Călători",
+						"from": "Stejarii",
+						"to": "Poiana Mării",
+						"dep": "2026-09-25T08:43",
+						"arr": "2026-09-25T12:53"
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T09:12",
+				"arr": "2026-09-25T13:42",
+				"from": "Stejarii",
+				"to": "Poiana Mării",
+				"duration_min": 270,
+				"changes": 1,
+				"legs": [
+					{
+						"rank": "IRN",
+						"number": "473",
+						"operator": "CFR Călători",
+						"from": "Stejarii",
+						"to": "Plaiul Nou",
+						"dep": "2026-09-25T09:12",
+						"arr": "2026-09-25T10:37"
+					},
+					{
+						"rank": "IRC",
+						"number": "16085",
+						"operator": "CFR Călători",
+						"from": "Plaiul Nou",
+						"to": "Poiana Mării",
+						"dep": "2026-09-25T11:30",
+						"arr": "2026-09-25T13:42"
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T10:17",
+				"arr": "2026-09-25T14:54",
+				"from": "Stejarii",
+				"to": "Poiana Mării",
+				"duration_min": 277,
+				"changes": 1,
+				"legs": [
+					{
+						"rank": "R-E",
+						"number": "3002",
+						"operator": "CFR Călători",
+						"from": "Stejarii",
+						"to": "Plaiul Nou",
+						"dep": "2026-09-25T10:17",
+						"arr": "2026-09-25T12:02"
+					},
+					{
+						"rank": "IR",
+						"number": "1585",
+						"operator": "CFR Călători",
+						"from": "Plaiul Nou",
+						"to": "Poiana Mării",
+						"dep": "2026-09-25T12:30",
+						"arr": "2026-09-25T14:54"
+					}
+				]
+			}
+		]
+	},
+	{
+		"type": "train.board",
+		"station": "Orașul Nou",
+		"date": "2026-09-24",
+		"departures": [
+			{
+				"time": "03:37",
+				"rank": "IRN",
+				"train": "1642",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"delay_min": 41
+			},
+			{
+				"time": "03:37",
+				"rank": "IRN",
+				"train": "01642",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"delay_min": 41
+			},
+			{
+				"time": "03:52",
+				"rank": "IR",
+				"train": "16560",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "04:03",
+				"rank": "R",
+				"train": "3022",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "04:09",
+				"rank": "R",
+				"train": "4501",
+				"station": "Gura Rece",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "04:18",
+				"rank": "IR",
+				"train": "16536",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "04:42",
+				"rank": "IR",
+				"train": "1628",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "04:58",
+				"rank": "R-E",
+				"train": "11028",
+				"station": "Plaiul Nou",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "05:25",
+				"rank": "R-E",
+				"train": "11632",
+				"station": "Plaiul Nou",
+				"operator": "Softrans",
+				"on_time": true
+			},
+			{
+				"time": "05:40",
+				"rank": "R",
+				"train": "11289",
+				"station": "Întorsura Apei",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "05:41",
+				"rank": "IR",
+				"train": "1638",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "05:52",
+				"rank": "R",
+				"train": "11231",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:00",
+				"rank": "R",
+				"train": "2101",
+				"station": "Sâmbra",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:05",
+				"rank": "R-E",
+				"train": "11030",
+				"station": "Plaiul Nou",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:07",
+				"rank": "R",
+				"train": "3501",
+				"station": "Mijlocu",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:20",
+				"rank": "R",
+				"train": "3024",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:49",
+				"rank": "IC",
+				"train": "538",
+				"station": "Poiana Mării",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:55",
+				"rank": "R",
+				"train": "11261",
+				"station": "Brezoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:10",
+				"rank": "R",
+				"train": "11233",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:32",
+				"rank": "IR",
+				"train": "16590",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:40",
+				"rank": "IR",
+				"train": "1630",
+				"station": "Poiana Mării",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:51",
+				"rank": "IR",
+				"train": "16531",
+				"station": "Câmpul Lung",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:54",
+				"rank": "IR",
+				"train": "366",
+				"station": "Valea Mare",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "08:00",
+				"rank": "IR",
+				"train": "77",
+				"station": "Curtea Mică",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "08:08",
+				"rank": "R",
+				"train": "11291",
+				"station": "Întorsura Apei",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "08:11",
+				"rank": "IRN",
+				"train": "473",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"delay_min": 5
+			},
+			{
+				"time": "08:15",
+				"rank": "R",
+				"train": "11235",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "08:40",
+				"rank": "R-E",
+				"train": "11032",
+				"station": "Plaiul Nou",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "08:59",
+				"rank": "IR",
+				"train": "1735",
+				"station": "Câmpul Lung",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:05",
+				"rank": "IR",
+				"train": "16564",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:10",
+				"rank": "R",
+				"train": "11237",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:15",
+				"rank": "R-E",
+				"train": "3002",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:49",
+				"rank": "IR",
+				"train": "10022",
+				"station": "Plaiul Nou",
+				"operator": "Transferoviar Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:15",
+				"rank": "IR",
+				"train": "16566",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:29",
+				"rank": "IR",
+				"train": "16530",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:44",
+				"rank": "IR",
+				"train": "11532",
+				"station": "Plaiul Nou",
+				"operator": "Astra Trans Carpatic",
+				"on_time": true
+			},
+			{
+				"time": "10:55",
+				"rank": "IR",
+				"train": "16568",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "11:05",
+				"rank": "R",
+				"train": "11293",
+				"station": "Întorsura Apei",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "11:08",
+				"rank": "IRN",
+				"train": "347",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "11:45",
+				"rank": "IR",
+				"train": "12543",
+				"station": "Ileni",
+				"operator": "CFR Călători",
+				"on_time": true
+			}
+		],
+		"arrivals": [
+			{
+				"time": "02:53",
+				"rank": "IRN",
+				"train": "1644",
+				"station": "Câmpul Lung",
+				"operator": "CFR Călători",
+				"delay_min": 44
+			},
+			{
+				"time": "03:19",
+				"rank": "IRN",
+				"train": "1642",
+				"station": "Saturi",
+				"operator": "CFR Călători",
+				"delay_min": 41
+			},
+			{
+				"time": "04:12",
+				"rank": "IR",
+				"train": "16536",
+				"station": "Câmpul Lung",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "05:27",
+				"rank": "R",
+				"train": "11288",
+				"station": "Întorsura Apei",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "05:31",
+				"rank": "R",
+				"train": "2502",
+				"station": "Făget",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "05:38",
+				"rank": "R",
+				"train": "11230",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "05:50",
+				"rank": "R",
+				"train": "3528",
+				"station": "Mijlocu",
+				"operator": "CFR Călători",
+				"delay_min": 7
+			},
+			{
+				"time": "06:24",
+				"rank": "R",
+				"train": "11260",
+				"station": "Sfântul Ilie",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:45",
+				"rank": "R",
+				"train": "11232",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:51",
+				"rank": "R",
+				"train": "4502",
+				"station": "Siliștea",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "06:57",
+				"rank": "R",
+				"train": "3532",
+				"station": "Râpa",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:15",
+				"rank": "IR",
+				"train": "16565",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:28",
+				"rank": "R",
+				"train": "2100",
+				"station": "Sâmbra",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:30",
+				"rank": "R",
+				"train": "3041",
+				"station": "Plaiul Nou Sud",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:35",
+				"rank": "R",
+				"train": "11234",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:35",
+				"rank": "R",
+				"train": "11290",
+				"station": "Întorsura Apei",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:47",
+				"rank": "IR",
+				"train": "16531",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "07:57",
+				"rank": "IRN",
+				"train": "473",
+				"station": "Curtea Mică",
+				"operator": "CFR Călători",
+				"delay_min": 5
+			},
+			{
+				"time": "08:21",
+				"rank": "IR",
+				"train": "16561",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "08:35",
+				"rank": "R",
+				"train": "11262",
+				"station": "Brezoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "08:41",
+				"rank": "IR",
+				"train": "1735",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:01",
+				"rank": "IR",
+				"train": "11531",
+				"station": "Plaiul Nou",
+				"operator": "Astra Trans Carpatic",
+				"on_time": true
+			},
+			{
+				"time": "09:05",
+				"rank": "R",
+				"train": "11236",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:15",
+				"rank": "IRN",
+				"train": "407",
+				"station": "Valea Mare",
+				"operator": "CFR Călători",
+				"delay_min": 26
+			},
+			{
+				"time": "09:21",
+				"rank": "R",
+				"train": "3021",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:28",
+				"rank": "IR",
+				"train": "10021",
+				"station": "Plaiul Nou",
+				"operator": "Transferoviar Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:36",
+				"rank": "IC",
+				"train": "535",
+				"station": "Plaiul Nou",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "09:48",
+				"rank": "R",
+				"train": "4504",
+				"station": "Toporași",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:00",
+				"rank": "R",
+				"train": "11238",
+				"station": "Zăvoi",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:02",
+				"rank": "IR",
+				"train": "16591",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:09",
+				"rank": "IR",
+				"train": "16530",
+				"station": "Câmpul Lung",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:11",
+				"rank": "IR",
+				"train": "11533",
+				"station": "Plaiul Nou",
+				"operator": "Astra Trans Carpatic",
+				"on_time": true
+			},
+			{
+				"time": "10:15",
+				"rank": "R",
+				"train": "11292",
+				"station": "Întorsura Apei",
+				"operator": "Regio Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:26",
+				"rank": "IR",
+				"train": "16593",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "10:41",
+				"rank": "IR",
+				"train": "1580",
+				"station": "Poiana Mării",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "11:03",
+				"rank": "IRN",
+				"train": "347",
+				"station": "Curtea Mică",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "11:17",
+				"rank": "R-E",
+				"train": "11631",
+				"station": "Plaiul Nou",
+				"operator": "Softrans",
+				"on_time": true
+			},
+			{
+				"time": "11:19",
+				"rank": "R",
+				"train": "3500",
+				"station": "Mijlocu",
+				"operator": "CFR Călători",
+				"on_time": true
+			},
+			{
+				"time": "11:34",
+				"rank": "IR",
+				"train": "16579",
+				"station": "Plaiul Nou",
+				"operator": "Interregional Călători",
+				"on_time": true
+			},
+			{
+				"time": "11:53",
+				"rank": "IR",
+				"train": "1732",
+				"station": "Galda",
+				"operator": "CFR Călători",
+				"on_time": true
+			}
+		],
+		"more_departures": 63,
+		"more_arrivals": 64
+	},
+	{
+		"type": "train.timetable",
+		"rank": "IR",
+		"number": "16578",
+		"operator": "Interregional Călători",
+		"date": "2026-09-24",
+		"origin": "Orașul Nou",
+		"destination": "Plaiul Nou",
+		"live": {
+			"tracking": true,
+			"report_time": "3:28",
+			"between": ["Izvorul Rece", "Podul de Fier"],
+			"text": "Fără întârziere la plecarea din Valea Rece (Raportat la 3:28). Conform itinerariului, trenul se află între stațiile Izvorul Rece - Podul de Fier. Puteți apăsa pe butonul ”Hartă” pentru a vedea locația."
+		},
+		"stops": [
+			{
+				"station": "Orașul Nou",
+				"dep": "02:50",
+				"km": 0,
+				"platform": "1"
+			},
+			{
+				"station": "Valea Rece",
+				"arr": "03:25",
+				"dep": "03:27",
+				"km": 26,
+				"platform": "1"
+			},
+			{
+				"station": "Izvorul Rece",
+				"arr": "03:36",
+				"dep": "03:37",
+				"km": 33
+			},
+			{
+				"station": "Podul de Fier",
+				"arr": "03:43",
+				"dep": "03:44",
+				"km": 37
+			},
+			{
+				"station": "Stejarii",
+				"arr": "03:52",
+				"dep": "03:54",
+				"km": 45
+			},
+			{
+				"station": "Câmpul Verde",
+				"arr": "04:09",
+				"dep": "04:10",
+				"km": 60
+			},
+			{
+				"station": "Râu Sec",
+				"arr": "04:23",
+				"dep": "04:25",
+				"km": 74
+			},
+			{
+				"station": "Dealul Verde",
+				"arr": "04:46",
+				"dep": "04:48",
+				"km": 107
+			},
+			{
+				"station": "Stejarul",
+				"arr": "05:11",
+				"dep": "05:12",
+				"km": 149
+			},
+			{
+				"station": "Plaiul Nou",
+				"arr": "05:28",
+				"km": 166
+			}
+		]
+	},
+	{
+		"type": "train.timetable",
+		"rank": "IR",
+		"number": "16593",
+		"operator": "Interregional Călători",
+		"date": "2026-09-24",
+		"origin": "Plaiul Nou",
+		"destination": "Orașul Nou",
+		"live": {
+			"tracking": false,
+			"text": "Trenul nu are date din circulație în acest moment"
+		},
+		"stops": [
+			{
+				"station": "Plaiul Nou",
+				"dep": "08:00",
+				"km": 0
+			},
+			{
+				"station": "Stejarul",
+				"arr": "08:12",
+				"dep": "08:13",
+				"km": 17
+			},
+			{
+				"station": "Dealul Verde",
+				"arr": "08:38",
+				"dep": "08:39",
+				"km": 59
+			},
+			{
+				"station": "Râu Sec",
+				"arr": "09:00",
+				"dep": "09:01",
+				"km": 92
+			},
+			{
+				"station": "Câmpul Verde",
+				"arr": "09:12",
+				"dep": "09:13",
+				"km": 106
+			},
+			{
+				"station": "Stejarii",
+				"arr": "09:27",
+				"dep": "09:28",
+				"km": 121
+			},
+			{
+				"station": "Podul de Fier",
+				"arr": "09:36",
+				"dep": "09:37",
+				"km": 129
+			},
+			{
+				"station": "Izvorul Rece",
+				"arr": "09:42",
+				"dep": "09:43",
+				"km": 133
+			},
+			{
+				"station": "Valea Rece",
+				"arr": "09:52",
+				"dep": "09:53",
+				"km": 140
+			},
+			{
+				"station": "Orașul Nou",
+				"arr": "10:26",
+				"km": 166
+			}
+		]
+	},
+	{
+		"type": "train.journeys",
+		"source": "interregional",
+		"from": "Plaiul Nou Gr.A",
+		"to": "Orașul Nou",
+		"date": "2026-09-25",
+		"journeys": [
+			{
+				"dep": "2026-09-25T07:30",
+				"arr": "2026-09-25T10:02",
+				"from": "Plaiul Nou Gr.A",
+				"to": "Orașul Nou",
+				"duration_min": 152,
+				"changes": 0,
+				"price_lei": 68.5,
+				"legs": [
+					{
+						"rank": "IR",
+						"number": "16591",
+						"operator": "Interregional Călători",
+						"from": "Plaiul Nou Gr.A",
+						"to": "Orașul Nou",
+						"dep": "2026-09-25T07:30",
+						"arr": "2026-09-25T10:02",
+						"seat_choice": true
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T08:00",
+				"arr": "2026-09-25T10:26",
+				"from": "Plaiul Nou Gr.A",
+				"to": "Orașul Nou",
+				"duration_min": 146,
+				"changes": 0,
+				"price_lei": 68.5,
+				"legs": [
+					{
+						"rank": "IR",
+						"number": "16593",
+						"operator": "Interregional Călători",
+						"from": "Plaiul Nou Gr.A",
+						"to": "Orașul Nou",
+						"dep": "2026-09-25T08:00",
+						"arr": "2026-09-25T10:26",
+						"seat_choice": true
+					}
+				]
+			},
+			{
+				"dep": "2026-09-25T09:04",
+				"arr": "2026-09-25T11:34",
+				"from": "Plaiul Nou Gr.A",
+				"to": "Orașul Nou",
+				"duration_min": 150,
+				"changes": 0,
+				"price_lei": 68.5,
+				"legs": [
+					{
+						"rank": "IR",
+						"number": "16579",
+						"operator": "Interregional Călători",
+						"from": "Plaiul Nou Gr.A",
+						"to": "Orașul Nou",
+						"dep": "2026-09-25T09:04",
+						"arr": "2026-09-25T11:34",
+						"seat_choice": true
+					}
+				]
+			}
+		]
+	},
+	{
+		"type": "train.seats",
+		"train": "16593",
+		"rank": "IR",
+		"from": "Plaiul Nou Gr.A",
+		"to": "Orașul Nou",
+		"departs": "2026-09-25T08:00",
+		"class": 2,
+		"cars": [
+			{
+				"car": "1",
+				"classes": [1],
+				"free": 51,
+				"total": 51,
+				"seats": [
+					["15", 1, 1, 23, "1"],
+					["13", 1, 2, 21, "1"],
+					["11", 1, 4, 23, "1"],
+					["16", 2, 1, 31, "1"],
+					["14", 2, 2, 29, "1"],
+					["12", 2, 4, 31, "1"],
+					["25", 3, 1, 23, "1"],
+					["23", 3, 2, 21, "1"],
+					["21", 3, 4, 23, "1"],
+					["26", 4, 1, 31, "1"],
+					["24", 4, 2, 29, "1"],
+					["22", 4, 4, 31, "1"],
+					["35", 5, 1, 19, "2"],
+					["33", 5, 2, 17, "2"],
+					["36", 6, 1, 19, "2"],
+					["34", 6, 2, 17, "2"],
+					["45", 7, 1, 19, "2"],
+					["43", 7, 2, 17, "2"],
+					["46", 8, 1, 19, "2"],
+					["44", 8, 2, 17, "2"],
+					["42", 8, 4, 19, "2"],
+					["55", 9, 1, 19, "2"],
+					["53", 9, 2, 17, "2"],
+					["51", 9, 4, 19, "2"],
+					["56", 10, 1, 19, "2"],
+					["54", 10, 2, 17, "2"],
+					["52", 10, 4, 19, "2"],
+					["65", 11, 1, 19, "2"],
+					["63", 11, 2, 17, "2"],
+					["61", 11, 4, 19, "2"],
+					["66", 12, 1, 19, "2"],
+					["64", 12, 2, 17, "2"],
+					["62", 12, 4, 19, "2"],
+					["75", 13, 1, 19, "2"],
+					["73", 13, 2, 17, "2"],
+					["71", 13, 4, 19, "2"],
+					["76", 14, 1, 23, "2"],
+					["74", 14, 2, 21, "2"],
+					["72", 14, 4, 23, "2"],
+					["85", 15, 1, 31, "2"],
+					["83", 15, 2, 29, "2"],
+					["81", 15, 4, 31, "2"],
+					["86", 16, 1, 19, "2"],
+					["84", 16, 2, 17, "2"],
+					["82", 16, 3, 17, "2"],
+					["95", 17, 1, 23, "2"],
+					["93", 17, 2, 21, "2"],
+					["91", 17, 4, 23, "2"],
+					["96", 18, 1, 31, "2"],
+					["94", 18, 2, 29, "2"],
+					["92", 18, 4, 31, "2"]
+				]
+			},
+			{
+				"car": "2",
+				"classes": [2],
+				"free": 65,
+				"total": 66,
+				"seats": [
+					["11", 1, 1, 7, "1"],
+					["13", 1, 2, 1, "1"],
+					["17", 1, 3, 1, "1"],
+					["15", 1, 4, 7, "1"],
+					["12", 2, 1, 15, "1"],
+					["18", 2, 2, 9, "1"],
+					["14", 2, 3, 9, "1"],
+					["16", 2, 4, 15, "1"],
+					["21", 3, 1, 11, "1"],
+					["23", 3, 2, 8, "1"],
+					["27", 3, 3, 9, "1"],
+					["25", 3, 4, 11, "1"],
+					["22", 4, 1, 11, "1"],
+					["28", 4, 2, 9, "1"],
+					["24", 4, 3, 9, "1"],
+					["26", 4, 4, 11, "1"],
+					["31", 5, 1, 3, "2"],
+					["33", 5, 2, 1, "2"],
+					["37", 5, 3, 1, "2"],
+					["35", 5, 4, 3, "2"],
+					["32", 6, 1, 7, "2"],
+					["38", 6, 2, 1, "2"],
+					["34", 6, 3, 1, "2"],
+					["36", 6, 4, 7, "2"],
+					["41", 7, 1, 15, "2"],
+					["43", 7, 2, 9, "2"],
+					["47", 7, 3, 9, "2"],
+					["45", 7, 4, 15, "2"],
+					["42", 8, 1, 11, "2"],
+					["48", 8, 2, 9, "2"],
+					["44", 8, 3, 9, "2"],
+					["46", 8, 4, 11, "2"],
+					["51", 9, 1, 3, "2"],
+					["53", 9, 2, 1, "2"],
+					["57", 9, 3, 1, "2"],
+					["55", 9, 4, 3, "2"],
+					["52", 10, 1, 3, "2"],
+					["58", 10, 2, 1, "2"],
+					["54", 10, 3, 1, "2"],
+					["56", 10, 4, 3, "2"],
+					["61", 11, 1, 7, "2"],
+					["63", 11, 2, 1, "2"],
+					["67", 11, 3, 1, "2"],
+					["65", 11, 4, 7, "2"],
+					["62", 12, 1, 15, "2"],
+					["68", 12, 2, 9, "2"],
+					["64", 12, 3, 9, "2"],
+					["66", 12, 4, 15, "2"],
+					["71", 13, 1, 11, "2"],
+					["73", 13, 2, 9, "2"],
+					["77", 13, 3, 9, "2"],
+					["75", 13, 4, 11, "2"],
+					["74", 14, 3, 1, "3"],
+					["76", 14, 4, 3, "3"],
+					["81", 15, 1, 3, "3"],
+					["83", 15, 2, 1, "3"],
+					["87", 15, 3, 1, "3"],
+					["85", 15, 4, 3, "3"],
+					["82", 16, 1, 7, "3"],
+					["88", 16, 2, 1, "3"],
+					["84", 16, 3, 1, "3"],
+					["86", 16, 4, 7, "3"],
+					["91", 17, 1, 15, "3"],
+					["93", 17, 2, 9, "3"],
+					["97", 17, 3, 9, "3"],
+					["95", 17, 4, 15, "3"]
+				]
+			},
+			{
+				"car": "3",
+				"classes": [2],
+				"free": 44,
+				"total": 44,
+				"seats": [
+					["11", 1, 1, 7, "1"],
+					["13", 1, 2, 1, "1"],
+					["17", 1, 3, 1, "1"],
+					["15", 1, 4, 7, "1"],
+					["12", 2, 1, 15, "1"],
+					["18", 2, 2, 9, "1"],
+					["14", 2, 3, 9, "1"],
+					["16", 2, 4, 15, "1"],
+					["21", 3, 1, 11, "1"],
+					["23", 3, 2, 9, "1"],
+					["27", 3, 3, 9, "1"],
+					["25", 3, 4, 11, "1"],
+					["22", 4, 1, 11, "1"],
+					["28", 4, 2, 9, "1"],
+					["24", 4, 3, 9, "1"],
+					["26", 4, 4, 11, "1"],
+					["52", 5, 1, 11, "2"],
+					["58", 5, 2, 9, "2"],
+					["61", 6, 1, 11, "2"],
+					["63", 6, 2, 9, "2"],
+					["67", 6, 3, 1, "2"],
+					["65", 6, 4, 3, "2"],
+					["62", 7, 1, 11, "2"],
+					["68", 7, 2, 9, "2"],
+					["64", 7, 3, 1, "2"],
+					["66", 7, 4, 7, "2"],
+					["71", 8, 1, 11, "2"],
+					["73", 8, 2, 9, "2"],
+					["77", 8, 3, 9, "2"],
+					["75", 8, 4, 15, "2"],
+					["74", 9, 3, 1, "3"],
+					["76", 9, 4, 3, "3"],
+					["81", 10, 1, 3, "3"],
+					["83", 10, 2, 1, "3"],
+					["87", 10, 3, 1, "3"],
+					["85", 10, 4, 3, "3"],
+					["82", 11, 1, 7, "3"],
+					["88", 11, 2, 1, "3"],
+					["84", 11, 3, 1, "3"],
+					["86", 11, 4, 7, "3"],
+					["91", 12, 1, 15, "3"],
+					["93", 12, 2, 9, "3"],
+					["97", 12, 3, 9, "3"],
+					["95", 12, 4, 15, "3"]
+				]
+			},
+			{
+				"car": "4",
+				"classes": [2],
+				"free": 48,
+				"total": 48,
+				"seats": [
+					["11", 1, 1, 7, "1"],
+					["13", 1, 2, 1, "1"],
+					["17", 1, 3, 1, "1"],
+					["15", 1, 4, 7, "1"],
+					["12", 2, 1, 15, "1"],
+					["18", 2, 2, 9, "1"],
+					["14", 2, 3, 9, "1"],
+					["16", 2, 4, 15, "1"],
+					["21", 3, 1, 11, "1"],
+					["23", 3, 2, 9, "1"],
+					["27", 3, 3, 9, "1"],
+					["25", 3, 4, 11, "1"],
+					["22", 4, 1, 11, "1"],
+					["28", 4, 2, 9, "1"],
+					["24", 4, 3, 9, "1"],
+					["26", 4, 4, 11, "1"],
+					["42", 5, 1, 7, "2"],
+					["48", 5, 2, 1, "2"],
+					["44", 5, 3, 1, "2"],
+					["46", 5, 4, 7, "2"],
+					["51", 6, 1, 15, "2"],
+					["53", 6, 2, 9, "2"],
+					["57", 6, 3, 9, "2"],
+					["55", 6, 4, 15, "2"],
+					["52", 7, 1, 11, "2"],
+					["58", 7, 2, 9, "2"],
+					["54", 7, 3, 9, "2"],
+					["56", 7, 4, 11, "2"],
+					["67", 8, 3, 9, "2"],
+					["65", 8, 4, 11, "2"],
+					["64", 9, 3, 9, "2"],
+					["66", 9, 4, 11, "2"],
+					["77", 10, 3, 9, "2"],
+					["75", 10, 4, 11, "2"],
+					["74", 11, 3, 1, "3"],
+					["76", 11, 4, 3, "3"],
+					["81", 12, 1, 3, "3"],
+					["83", 12, 2, 1, "3"],
+					["87", 12, 3, 1, "3"],
+					["85", 12, 4, 7, "3"],
+					["82", 13, 1, 7, "3"],
+					["88", 13, 2, 1, "3"],
+					["84", 13, 3, 1, "3"],
+					["86", 13, 4, 7, "3"],
+					["91", 14, 1, 15, "3"],
+					["93", 14, 2, 9, "3"],
+					["97", 14, 3, 9, "3"],
+					["95", 14, 4, 15, "3"]
+				]
+			},
+			{
+				"car": "5",
+				"classes": [2],
+				"free": 65,
+				"total": 66,
+				"seats": [
+					["11", 1, 1, 7, "1"],
+					["13", 1, 2, 1, "1"],
+					["17", 1, 3, 1, "1"],
+					["15", 1, 4, 7, "1"],
+					["12", 2, 1, 15, "1"],
+					["18", 2, 2, 9, "1"],
+					["14", 2, 3, 9, "1"],
+					["16", 2, 4, 15, "1"],
+					["21", 3, 1, 11, "1"],
+					["23", 3, 2, 9, "1"],
+					["27", 3, 3, 9, "1"],
+					["25", 3, 4, 11, "1"],
+					["22", 4, 1, 11, "1"],
+					["28", 4, 2, 8, "1"],
+					["31", 5, 1, 3, "2"],
+					["33", 5, 2, 1, "2"],
+					["37", 5, 3, 1, "2"],
+					["35", 5, 4, 3, "2"],
+					["32", 6, 1, 7, "2"],
+					["38", 6, 2, 1, "2"],
+					["34", 6, 3, 1, "2"],
+					["36", 6, 4, 7, "2"],
+					["41", 7, 1, 15, "2"],
+					["43", 7, 2, 9, "2"],
+					["47", 7, 3, 9, "2"],
+					["45", 7, 4, 15, "2"],
+					["42", 8, 1, 11, "2"],
+					["48", 8, 2, 9, "2"],
+					["44", 8, 3, 9, "2"],
+					["46", 8, 4, 11, "2"],
+					["51", 9, 1, 11, "2"],
+					["53", 9, 2, 9, "2"],
+					["57", 9, 3, 9, "2"],
+					["55", 9, 4, 11, "2"],
+					["52", 10, 1, 3, "2"],
+					["58", 10, 2, 1, "2"],
+					["54", 10, 3, 1, "2"],
+					["56", 10, 4, 3, "2"],
+					["61", 11, 1, 7, "2"],
+					["63", 11, 2, 1, "2"],
+					["67", 11, 3, 1, "2"],
+					["65", 11, 4, 7, "2"],
+					["62", 12, 1, 15, "2"],
+					["68", 12, 2, 9, "2"],
+					["64", 12, 3, 9, "2"],
+					["66", 12, 4, 15, "2"],
+					["71", 13, 1, 11, "2"],
+					["73", 13, 2, 9, "2"],
+					["77", 13, 3, 9, "2"],
+					["75", 13, 4, 11, "2"],
+					["72", 14, 1, 3, "3"],
+					["78", 14, 2, 1, "3"],
+					["74", 14, 3, 1, "3"],
+					["76", 14, 4, 3, "3"],
+					["81", 15, 1, 3, "3"],
+					["83", 15, 2, 1, "3"],
+					["87", 15, 3, 1, "3"],
+					["85", 15, 4, 3, "3"],
+					["82", 16, 1, 7, "3"],
+					["88", 16, 2, 1, "3"],
+					["84", 16, 3, 1, "3"],
+					["86", 16, 4, 7, "3"],
+					["91", 17, 1, 15, "3"],
+					["93", 17, 2, 9, "3"],
+					["97", 17, 3, 9, "3"],
+					["95", 17, 4, 15, "3"]
+				]
+			},
+			{
+				"car": "6",
+				"classes": [2],
+				"free": 73,
+				"total": 76,
+				"seats": [
+					["11", 1, 1, 7, "1"],
+					["13", 1, 2, 1, "1"],
+					["17", 1, 3, 1, "1"],
+					["15", 1, 4, 7, "1"],
+					["12", 2, 1, 15, "1"],
+					["18", 2, 2, 9, "1"],
+					["14", 2, 3, 9, "1"],
+					["16", 2, 4, 15, "1"],
+					["21", 3, 1, 10, "1"],
+					["23", 3, 2, 9, "1"],
+					["27", 3, 3, 8, "1"],
+					["25", 3, 4, 10, "1"],
+					["22", 4, 1, 11, "1"],
+					["28", 4, 2, 9, "1"],
+					["24", 4, 3, 9, "1"],
+					["26", 4, 4, 11, "1"],
+					["31", 5, 1, 11, "1"],
+					["33", 5, 2, 9, "1"],
+					["37", 5, 3, 9, "1"],
+					["35", 5, 4, 11, "1"],
+					["32", 6, 1, 11, "1"],
+					["38", 6, 2, 9, "1"],
+					["34", 6, 3, 9, "1"],
+					["36", 6, 4, 11, "1"],
+					["41", 7, 1, 11, "1"],
+					["43", 7, 2, 9, "1"],
+					["47", 7, 3, 9, "1"],
+					["45", 7, 4, 11, "1"],
+					["42", 8, 1, 11, "1"],
+					["48", 8, 2, 9, "1"],
+					["44", 8, 3, 9, "1"],
+					["46", 8, 4, 11, "1"],
+					["51", 9, 1, 11, "1"],
+					["53", 9, 2, 9, "1"],
+					["57", 9, 3, 9, "1"],
+					["55", 9, 4, 11, "1"],
+					["52", 10, 1, 11, "1"],
+					["58", 10, 2, 9, "1"],
+					["54", 10, 3, 9, "1"],
+					["56", 10, 4, 11, "1"],
+					["61", 11, 1, 11, "1"],
+					["63", 11, 2, 9, "1"],
+					["67", 11, 3, 9, "1"],
+					["65", 11, 4, 11, "1"],
+					["62", 12, 1, 11, "1"],
+					["68", 12, 2, 9, "1"],
+					["64", 12, 3, 9, "1"],
+					["66", 12, 4, 11, "1"],
+					["71", 13, 1, 11, "1"],
+					["73", 13, 2, 9, "1"],
+					["77", 13, 3, 9, "1"],
+					["75", 13, 4, 11, "1"],
+					["74", 14, 3, 9, "1"],
+					["76", 14, 4, 11, "1"],
+					["87", 15, 3, 9, "1"],
+					["85", 15, 4, 11, "1"],
+					["84", 16, 3, 9, "1"],
+					["86", 16, 4, 11, "1"],
+					["97", 17, 3, 1, "2"],
+					["95", 17, 4, 3, "2"],
+					["92", 18, 1, 3, "2"],
+					["98", 18, 2, 1, "2"],
+					["94", 18, 3, 1, "2"],
+					["96", 18, 4, 3, "2"],
+					["101", 19, 1, 7, "2"],
+					["103", 19, 2, 1, "2"],
+					["107", 19, 3, 1, "2"],
+					["105", 19, 4, 7, "2"],
+					["102", 20, 1, 15, "2"],
+					["108", 20, 2, 9, "2"],
+					["104", 20, 3, 9, "2"],
+					["106", 20, 4, 15, "2"],
+					["111", 21, 1, 11, "2"],
+					["113", 21, 2, 9, "2"],
+					["117", 21, 3, 9, "2"],
+					["115", 21, 4, 11, "2"]
+				]
+			}
+		],
+		"candidates": [
+			{
+				"rank": 1,
+				"score": 99,
+				"seats": ["2/32", "2/41"],
+				"car": "2",
+				"arrangement": "face-to-face"
+			},
+			{
+				"rank": 2,
+				"score": 99,
+				"seats": ["2/36", "2/45"],
+				"car": "2",
+				"arrangement": "face-to-face"
+			},
+			{
+				"rank": 3,
+				"score": 99,
+				"seats": ["2/82", "2/91"],
+				"car": "2",
+				"arrangement": "face-to-face"
+			},
+			{
+				"rank": 4,
+				"score": 99,
+				"seats": ["2/86", "2/95"],
+				"car": "2",
+				"arrangement": "face-to-face"
+			},
+			{
+				"rank": 5,
+				"score": 99,
+				"seats": ["3/11", "3/12"],
+				"car": "3",
+				"arrangement": "face-to-face"
+			}
+		],
+		"arrangement": "together"
+	}
+]

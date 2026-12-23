@@ -1,0 +1,90 @@
+{
+	"MIT": {
+		"title": "MIT License",
+		"file": "MIT.txt",
+		"url": "https://opensource.org/license/mit"
+	},
+	"Apache-2.0": {
+		"title": "Apache License 2.0",
+		"file": "Apache-2.0.txt",
+		"url": "https://www.apache.org/licenses/LICENSE-2.0"
+	},
+	"BSD-2-Clause": {
+		"title": "BSD 2-Clause \"Simplified\" License",
+		"file": "BSD-2-Clause.txt",
+		"url": "https://opensource.org/license/bsd-2-clause"
+	},
+	"BSD-3-Clause": {
+		"title": "BSD 3-Clause \"New\" or \"Revised\" License",
+		"file": "BSD-3-Clause.txt",
+		"url": "https://opensource.org/license/bsd-3-clause"
+	},
+	"ISC": {
+		"title": "ISC License",
+		"file": "ISC.txt",
+		"url": "https://opensource.org/license/isc-license-txt"
+	},
+	"0BSD": {
+		"title": "BSD Zero Clause License",
+		"file": "0BSD.txt",
+		"url": "https://opensource.org/license/0bsd"
+	},
+	"Unlicense": {
+		"title": "The Unlicense",
+		"file": "Unlicense.txt",
+		"url": "https://unlicense.org"
+	},
+	"BlueOak-1.0.0": {
+		"title": "Blue Oak Model License 1.0.0",
+		"file": "BlueOak-1.0.0.txt",
+		"url": "https://blueoakcouncil.org/license/1.0.0"
+	},
+	"MPL-2.0": {
+		"title": "Mozilla Public License 2.0",
+		"file": "MPL-2.0.txt",
+		"url": "https://www.mozilla.org/MPL/2.0/"
+	},
+	"EPL-2.0": {
+		"title": "Eclipse Public License 2.0",
+		"file": "EPL-2.0.txt",
+		"url": "https://www.eclipse.org/legal/epl-2.0/"
+	},
+	"LGPL-2.1-only": {
+		"title": "GNU Lesser General Public License, version 2.1",
+		"file": "LGPL-2.1-only.txt",
+		"url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"
+	},
+	"LGPL-3.0-only": {
+		"title": "GNU Lesser General Public License, version 3",
+		"file": "LGPL-3.0-only.txt",
+		"url": "https://www.gnu.org/licenses/lgpl-3.0.html"
+	},
+	"GPL-2.0-with-Classpath-Exception": {
+		"title": "GNU General Public License, version 2, with the Classpath Exception",
+		"file": "GPL-2.0-with-Classpath-Exception.txt",
+		"url": "https://openjdk.org/legal/gplv2+ce.html"
+	},
+	"OFL-1.1": {
+		"title": "SIL Open Font License 1.1",
+		"file": "OFL-1.1.txt",
+		"url": "https://openfontlicense.org"
+	},
+	"Knuth-License": {
+		"title": "Knuth License (Computer Modern fonts)",
+		"file": "Knuth-License.txt"
+	},
+	"dsrom-License": {
+		"title": "License for the dsrom fonts",
+		"file": "dsrom-License.txt"
+	},
+	"Android-SDK-License": {
+		"title": "Android Software Development Kit License",
+		"file": null,
+		"url": "https://developer.android.com/studio/terms.html"
+	},
+	"GPL-2.0-only": {
+		"title": "GNU General Public License, version 2",
+		"file": "GPL-2.0-only.txt",
+		"url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+	}
+}

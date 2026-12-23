@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# This path names a server operation. The shell itself has no account access.
+echo 'Use the exact skill path as a single bash tool call in the app. Set up Settings → General → Skill accounts.' >&2
+exit 1

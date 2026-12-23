@@ -1,0 +1,210 @@
+/*
+ * The kit's theme: the web app's tokens, so an artifact looks like a part of
+ * the assistant. The artifact's build prepends `@import 'tailwindcss'` and the
+ * `@source` lines that register the artifact and the kit, then inlines this
+ * file — an artifact does not import it by hand.
+ *
+ * Light is the default; the host's `theme` event sets `data-theme` on
+ * `<html>`, and `prefers-color-scheme` covers the moment before it lands and
+ * a directly-opened page.
+ */
+
+@theme {
+	--color-bg: var(--bg);
+	--color-elev: var(--bg-elev);
+	--color-surface: var(--surface);
+	--color-surface-2: var(--surface-2);
+	--color-line: var(--border);
+	--color-line-strong: var(--border-strong);
+	--color-fg: var(--fg);
+	--color-muted: var(--fg-muted);
+	--color-subtle: var(--fg-subtle);
+	--color-accent-1: #22d3ee;
+	--color-accent-2: #6366f1;
+	--color-accent-3: #d946ef;
+	--color-accent-4: #fb923c;
+	--color-danger: var(--danger);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+
+	--radius-card: 1rem;
+	--animate-rise: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+	}
+}
+
+:root {
+	color-scheme: light dark;
+
+	--bg: #fbfaff;
+	--bg-elev: #ffffffcc;
+	--surface: #f3f1fb;
+	--surface-2: #eae7f6;
+	--border: #e3dff0;
+	--border-strong: #d2cce6;
+	--fg: #1a1830;
+	--fg-muted: #5d5a78;
+	--fg-subtle: #8c89a6;
+	--danger: #e11d48;
+	--success: #059669;
+	--warning: #d97706;
+	--ring: #8b5cf6;
+	--grad: linear-gradient(
+		120deg,
+		var(--color-accent-1),
+		var(--color-accent-2) 40%,
+		var(--color-accent-3) 75%,
+		var(--color-accent-4)
+	);
+	--shadow-lg: 0 10px 40px -12px rgb(76 29 149 / 0.25), 0 2px 8px -2px rgb(76 29 149 / 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--bg: #09090f;
+		--bg-elev: #13121dcc;
+		--surface: #15141f;
+		--surface-2: #1d1b2b;
+		--border: #262437;
+		--border-strong: #34314b;
+		--fg: #ecebf5;
+		--fg-muted: #a3a0bd;
+		--fg-subtle: #6e6b88;
+		--danger: #fb7185;
+		--success: #34d399;
+		--warning: #fbbf24;
+		--ring: #a78bfa;
+		--shadow-lg: 0 10px 40px -12px rgb(0 0 0 / 0.7), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+	}
+}
+
+:root[data-theme='dark'] {
+	--bg: #09090f;
+	--bg-elev: #13121dcc;
+	--surface: #15141f;
+	--surface-2: #1d1b2b;
+	--border: #262437;
+	--border-strong: #34314b;
+	--fg: #ecebf5;
+	--fg-muted: #a3a0bd;
+	--fg-subtle: #6e6b88;
+	--danger: #fb7185;
+	--success: #34d399;
+	--warning: #fbbf24;
+	--ring: #a78bfa;
+	--shadow-lg: 0 10px 40px -12px rgb(0 0 0 / 0.7), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+}
+
+@layer base {
+	html {
+		background: var(--bg);
+	}
+
+	html,
+	body {
+		height: 100%;
+		color: var(--fg);
+		font-family:
+			ui-sans-serif,
+			system-ui,
+			-apple-system,
+			'Segoe UI',
+			Roboto,
+			'Helvetica Neue',
+			sans-serif;
+		-webkit-font-smoothing: antialiased;
+		-webkit-tap-highlight-color: transparent;
+		text-rendering: optimizeLegibility;
+	}
+
+	body {
+		margin: 0;
+		overscroll-behavior: none;
+	}
+
+	::selection {
+		background: color-mix(in oklab, var(--color-accent-2) 30%, transparent);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+		border-radius: 6px;
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border-strong) transparent;
+	}
+}
+
+@utility text-gradient {
+	background: var(--grad);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+@utility glass {
+	background: var(--bg-elev);
+	backdrop-filter: blur(20px) saturate(1.6);
+	-webkit-backdrop-filter: blur(20px) saturate(1.6);
+}
+
+@layer components {
+	/* Numbers, prices, times: keep columns still while values change. */
+	.kemiri-assistant-num {
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* A pill the user can pick; the kit's Chips component uses it. */
+	.kemiri-assistant-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		height: 2rem;
+		padding: 0 0.75rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		white-space: nowrap;
+		color: var(--fg-muted);
+		transition:
+			background 0.15s,
+			color 0.15s,
+			border-color 0.15s;
+	}
+	.kemiri-assistant-chip:hover {
+		color: var(--fg);
+	}
+	.kemiri-assistant-chip[aria-pressed='true'],
+	.kemiri-assistant-chip[data-active='true'] {
+		color: var(--fg);
+		border-color: var(--color-accent-2);
+		background: color-mix(in oklab, var(--color-accent-2) 12%, transparent);
+	}
+
+	.kemiri-assistant-card {
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		background: color-mix(in oklab, var(--surface) 70%, transparent);
+	}
+
+	/* A thin scroll area for pills on a phone. */
+	.kemiri-assistant-scroll-x {
+		display: flex;
+		gap: 0.375rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+		padding-bottom: 2px;
+	}
+	.kemiri-assistant-scroll-x::-webkit-scrollbar {
+		display: none;
+	}
+}

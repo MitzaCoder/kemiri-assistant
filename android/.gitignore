@@ -1,0 +1,26 @@
+# Gradle and Kotlin
+.gradle/
+.kotlin/
+build/
+
+# Machine-specific: the SDK path and the default server come from here, or
+# from ANDROID_HOME and a Gradle property (see the README)
+local.properties
+
+# Release signing: the keystore and the properties that name it (see the README)
+keystore.properties
+*.jks
+*.keystore
+
+# Android Studio
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# direnv
+.direnv/
+
+# The Firebase project's config, per checkout (see the README)
+app/google-services.json

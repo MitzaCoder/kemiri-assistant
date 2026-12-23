@@ -1,0 +1,2 @@
+# Per-platform builds made by scripts/cfr; never commit binaries.
+/bin/

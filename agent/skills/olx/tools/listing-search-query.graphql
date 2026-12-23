@@ -1,0 +1,343 @@
+query ListingSearchQuery(
+  $searchParameters: [SearchParameter!] = []
+  $fetchPayAndShip: Boolean = false
+  $searchOptions: SearchOptions
+) {
+  clientCompatibleListings(searchParameters: $searchParameters, searchOptions: $searchOptions) {
+    __typename
+    ... on ListingSuccess {
+      __typename
+      data {
+        _nodeId
+        id
+        location {
+          city {
+            id
+            name
+            normalized_name
+            _nodeId
+          }
+          district {
+            id
+            name
+            normalized_name
+            _nodeId
+          }
+          region {
+            id
+            name
+            normalized_name
+            _nodeId
+          }
+        }
+        last_refresh_time
+        delivery {
+          rock {
+            active
+            mode
+            offer_id
+          }
+        }
+        created_time
+        category {
+          id
+          type
+          _nodeId
+        }
+        contact {
+          courier
+          chat
+          name
+          negotiation
+          phone
+        }
+        business
+        omnibus_pushup_time
+        photos {
+          link
+          height
+          rotation
+          width
+        }
+        promotion {
+          highlighted
+          top_ad
+          options
+          premium_ad_page
+          urgent
+          b2c_ad_page
+          seller_badge_x_years_with_olx
+        }
+        protect_phone
+        shop {
+          subdomain
+        }
+        title
+        status
+        url
+        user {
+          id
+          uuid
+          _nodeId
+          about
+          b2c_business_page
+          banner_desktop
+          banner_mobile
+          company_name
+          created
+          is_online
+          last_seen
+          logo
+          logo_ad_page
+          name
+          other_ads_enabled
+          photo
+          seller_type
+          social_network_account_type
+          verification {
+            status
+          }
+          businessProfiles {
+            services {
+              icon {
+                url
+                id
+              }
+              location {
+                city
+              }
+              businessName
+              foundationYear
+              templateName
+            }
+          }
+        }
+        offer_type
+        params {
+          key
+          name
+          type
+          value {
+            __typename
+            ... on GenericParam {
+              key
+              label
+            }
+            ... on CheckboxesParam {
+              label
+              checkboxParamKey: key
+            }
+            ... on PriceParam {
+              value
+              type
+              negotiable
+              label
+              currency
+              converted_value
+              converted_currency
+              arranged
+              budget
+            }
+            ... on SalaryParam {
+              from
+              to
+              arranged
+              converted_currency
+              converted_from
+              converted_to
+              currency
+              gross
+              type
+            }
+            ... on DynamicMultiChoiceCompatibilityListParam {
+              __typename
+            }
+            ... on ErrorParam {
+              message
+            }
+          }
+        }
+        description
+        external_url
+        partner {
+          code
+        }
+        map {
+          lat
+          lon
+          radius
+          show_detailed
+          zoom
+        }
+        safedeal {
+          allowed_quantity
+          weight_grams
+        }
+        valid_to_time
+        isGpsrAvailable
+        payAndShip @include(if: $fetchPayAndShip) {
+          sellerPaidDeliveryEnabled
+        }
+      }
+      metadata {
+        filter_suggestions {
+          clear_on_change
+          break_line
+          category
+          label
+          name
+          type
+          unit
+          values {
+            label
+            value
+          }
+          constraints {
+            type
+          }
+          search_label
+          option {
+            ranges
+            order
+            orderForSearch
+            fakeCategory
+          }
+        }
+        filters {
+          clear_on_change
+          break_line
+          category
+          label
+          name
+          type
+          unit
+          values {
+            label
+            value
+          }
+          constraints {
+            type
+          }
+          search_label
+          option {
+            ranges
+            order
+            orderForSearch
+            fakeCategory
+          }
+        }
+        x_request_id
+        search_id
+        total_elements
+        visible_total_count
+        source
+        search_suggestion {
+          url
+          type
+          changes {
+            category_id
+            city_id
+            distance
+            district_id
+            query
+            region_id
+            strategy
+            excluded_category_id
+          }
+        }
+        facets {
+          category {
+            id
+            count
+            label
+            url
+          }
+          category_id_1 {
+            count
+            id
+            label
+            url
+          }
+          category_id_2 {
+            count
+            id
+            label
+            url
+          }
+          category_without_exclusions {
+            count
+            id
+            label
+            url
+          }
+          category_id_3_without_exclusions {
+            id
+            count
+            label
+            url
+          }
+          city {
+            count
+            id
+            label
+            url
+          }
+          district {
+            count
+            id
+            label
+            url
+          }
+          owner_type {
+            count
+            id
+            label
+            url
+          }
+          region {
+            id
+            count
+            label
+            url
+          }
+          scope {
+            id
+            count
+            label
+            url
+          }
+        }
+        new
+        promoted
+      }
+      links {
+        first {
+          href
+        }
+        next {
+          href
+        }
+        previous {
+          href
+        }
+        self {
+          href
+        }
+      }
+    }
+    ... on ListingError {
+      __typename
+      error {
+        code
+        detail
+        status
+        title
+        validation {
+          detail
+          field
+          title
+        }
+      }
+    }
+  }
+}

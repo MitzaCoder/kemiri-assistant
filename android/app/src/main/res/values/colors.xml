@@ -1,0 +1,4 @@
+<resources>
+    <!-- The background color (bg) from the web app's layout.css; the rest lives in ui/theme/Theme.kt. -->
+    <color name="bg">#FFFBFAFF</color>
+</resources>

@@ -1,0 +1,11 @@
+{
+	"extends": "$app/tsconfig/service-worker",
+	"compilerOptions": {
+		// As in the root tsconfig: the worker sends the offline queue (`#lib/offline/sender`).
+		"paths": {
+			"#lib": ["../lib/index.ts"],
+			"#lib/*": ["../lib/*"]
+		}
+	},
+	"include": ["."]
+}

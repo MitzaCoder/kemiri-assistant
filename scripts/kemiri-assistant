@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# kemiri-assistant — the server, pairing, the service and updates (cli/kemiri-assistant.ts), and
+# still pi in a terminal on the box: agent/ as its agent dir and
+# agent/workspace as its cwd. Unlike the web app it cannot drop AGENTS.md or
+# skills from outside the box (ancestors of the cwd, ~/.agents/skills).
+#
+# `kemiri-assistant` with no argument, `kemiri-assistant pi`, and any option pi takes start pi;
+# the subcommands below are the server's. See README.md.
+set -euo pipefail
+
+# Resolve the checkout even when `kemiri-assistant` is a symlink on the PATH, as the
+# README suggests (ln -s "$PWD/scripts/kemiri-assistant" ~/.local/bin/kemiri-assistant).
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+	DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+	SOURCE="$(readlink "$SOURCE")"
+	[[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+ROOT="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
+
+subcommand="${1-}"
+case "$subcommand" in
+	serve | pair | service | update | doctor | help | --help | -h)
+		command -v bun >/dev/null 2>&1 || {
+			echo "kemiri-assistant: bun is not on the PATH; install it from https://bun.sh" >&2
+			exit 1
+		}
+		exec bun "$ROOT/cli/kemiri-assistant.ts" "$@"
+		;;
+	pi)
+		shift
+		;;
+esac
+
+cd "$ROOT"
+exec bun "$ROOT/cli/isolated-pi.ts" "$@"

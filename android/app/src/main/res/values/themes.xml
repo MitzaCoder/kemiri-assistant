@@ -1,0 +1,11 @@
+<resources>
+    <!-- Window theme until Compose draws: the background color behind a transparent
+         status bar. AppCompat, for its per-app language switch. -->
+    <style name="Theme.Assistant" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground">@color/bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

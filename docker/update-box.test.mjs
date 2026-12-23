@@ -1,0 +1,34 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+
+test('restart preserves edits; a release updates stock and saves conflicts outside grants', t => {
+    const state = mkdtempSync(join(tmpdir(), 'box-update-'));
+    t.after(() => rmSync(state, { recursive: true, force: true }));
+    const image = join(state, 'image');
+    const box = join(state, 'box');
+    const update = () => execFileSync(process.execPath, [join(import.meta.dirname, 'update-box.mjs'), image, box]);
+    const text = path => readFileSync(path, 'utf8');
+    const stock = ['AGENTS.md', 'skills/one/SKILL.md', 'skills/two/SKILL.md'];
+    for (const id of ['one', 'two']) mkdirSync(join(image, 'skills', id), { recursive: true });
+    for (const path of stock) writeFileSync(join(image, path), 'original');
+    update();
+    mkdirSync(join(box, 'skills/custom'));
+    const custom = join(box, 'skills/custom/SKILL.md');
+    writeFileSync(custom, 'mine');
+    for (const path of stock.slice(0, 2)) writeFileSync(join(box, path), 'edited');
+    update();
+    assert.equal(text(custom), 'mine');
+    for (const path of stock.slice(0, 2)) assert.equal(text(join(box, path)), 'edited');
+    for (const path of stock) writeFileSync(join(image, path), 'new');
+    update();
+    update();
+    const copies = readdirSync(state).filter(name => name.startsWith('local-edits-'));
+    assert.equal(copies.length, 1);
+    for (const path of stock.slice(0, 2)) assert.equal(text(join(state, copies[0], path)), 'edited');
+    for (const path of stock) assert.equal(text(join(box, path)), 'new');
+    assert.equal(text(custom), 'mine');
+});

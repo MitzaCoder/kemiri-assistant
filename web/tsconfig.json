@@ -1,0 +1,17 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"rewriteRelativeImportExtensions": true,
+		"sourceMap": true,
+		"strict": true,
+		// TypeScript does not probe extensions for package.json `imports` targets,
+		// so mirror the `#lib` subpath imports here for type checking.
+		"paths": {
+			"#lib": ["./src/lib/index.ts"],
+			"#lib/*": ["./src/lib/*"]
+		}
+	},
+	"include": ["src", "drizzle.config.ts"],
+	// The service worker has its own tsconfig with worker types.
+	"exclude": ["src/service-worker"]
+}

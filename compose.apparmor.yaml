@@ -1,0 +1,4 @@
+services:
+  assistant:
+    security_opt:
+      - apparmor=kemiri-assistant

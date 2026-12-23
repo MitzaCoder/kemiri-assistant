@@ -1,0 +1,23 @@
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+/**
+ * The system Chromium, or undefined when there is none.
+ */
+export function findChromium(): string | undefined {
+	if (process.env.CHROMIUM) return process.env.CHROMIUM;
+	if (process.platform === 'darwin') {
+		for (const name of ['Google Chrome', 'Chromium']) {
+			const file = `/Applications/${name}.app/Contents/MacOS/${name}`;
+			if (existsSync(file)) return file;
+		}
+	}
+	for (const name of ['chromium', 'chromium-browser', 'google-chrome']) {
+		try {
+			return execFileSync('which', [name], { encoding: 'utf8' }).trim();
+		} catch {
+			// Not this one.
+		}
+	}
+	return undefined;
+}
