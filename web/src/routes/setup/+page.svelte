@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { isolationWarning } from '#lib/chat/isolation';
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { validAssistantName } from '#lib/pi/assistant-name';
 	let info = $state<{
 		tools: boolean;
+		isolation: string;
 		go: boolean;
 		python: boolean;
 		browser: boolean;
@@ -282,7 +284,7 @@
 					<summary class="cursor-pointer font-medium">{m.setup_optional()}</summary>
 					<ul class="mt-2 list-disc space-y-1 pl-5">
 						{#if !info.tools}<li>
-								{info.docker ? m.tool_isolation_unavailable() : m.setup_tools()}
+								{isolationWarning(info.isolation)}
 							</li>{/if}
 						{#if info.docker}
 							{#if !info.go || !info.browser || !info.python}<li>

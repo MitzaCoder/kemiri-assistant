@@ -11,6 +11,7 @@ export interface OpenArtifact {
 /** Layout state shared between the chat shell and the chat view. */
 export class Shell {
 	isolation = $state<'on' | 'off' | 'unavailable' | 'error'>();
+	isolationReason = $state<string>();
 	private isolationRequest = 0;
 	async toolIsolation(choice?: 'isolate' | 'allow-host-access') {
 		const id = ++this.isolationRequest;
@@ -26,7 +27,8 @@ export class Shell {
 					: { cache: 'no-store' }
 			);
 			if (!response.ok) throw Error();
-			const { status } = await response.json();
+			const { status, reason } = await response.json();
+			if (id === this.isolationRequest) this.isolationReason = reason;
 			if (id === this.isolationRequest) this.isolation = status;
 		} catch {
 			if (id === this.isolationRequest && this.isolation !== 'off') this.isolation = 'error';

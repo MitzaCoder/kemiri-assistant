@@ -6,7 +6,7 @@ import { mkdirSync, lstatSync, readFileSync, renameSync, rmSync, writeFileSync }
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { accounts, accountIds, type Account, type accountCommand } from './account-command';
-import { isolationStatus, unavailable, type ToolRoots } from './tool-fence';
+import { isolationStatus, isolationErrors, type ToolRoots } from './tool-fence';
 
 interface Credential {
 	secret: string;
@@ -239,7 +239,8 @@ export async function useAccount(
 	let job: ActiveAccount | undefined;
 	let release: (() => void) | undefined;
 	try {
-		if (isolationStatus(roots) === 'unavailable') return unavailable;
+		const status = isolationStatus(roots);
+		if (status !== 'on' && status !== 'off') return isolationErrors[status];
 		const credential = read(roots, id);
 		if (!credential) return 'Account not set. ' + hint;
 		const { generation } = credential;

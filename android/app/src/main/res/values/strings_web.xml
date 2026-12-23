@@ -492,6 +492,10 @@
     <string name="tool_isolation_enable" formatted="false">Turn on isolation</string>
     <string name="tool_isolation_confirm" formatted="false">Turn off tool isolation on this server? Tools could read passwords, change server files or send private data over the internet. This affects every chat and scheduled task.</string>
     <string name="tool_isolation_off" formatted="false">Tool isolation is off. Tools can access the server account and its private files.</string>
+    <string name="tool_isolation_missing" formatted="false">Tools are blocked. Install bubblewrap 0.8.0 or newer on the Linux server and put bwrap on PATH.</string>
+    <string name="tool_isolation_old" formatted="false">Tools are blocked. Upgrade bubblewrap to 0.8.0 or newer for --disable-userns, or upgrade Linux.</string>
+    <string name="tool_isolation_unsupported" formatted="false">Tool isolation requires Linux. Run the server on Linux with bubblewrap 0.8.0 or newer.</string>
+    <string name="tool_isolation_blocked" formatted="false">The tool sandbox could not start. Run scripts/kemiri-assistant doctor on the server. For Ubuntu 24.04 see AppArmor in web/README.md. For Docker see docs/COMPOSE.md.</string>
     <string name="tool_isolation_unavailable" formatted="false">Tools are blocked. Linux with bubblewrap and user namespaces is required.</string>
     <string name="tool_isolation_error" formatted="false">Could not check tool isolation.</string>
     <string name="settings_tab_general" formatted="false">General</string>

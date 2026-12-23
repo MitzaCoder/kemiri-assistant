@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isolationWarning } from '#lib/chat/isolation';
 	import SkillAccounts from './SkillAccounts.svelte';
 	import { version } from '../../../../package.json';
 	import { m } from '#lib/paraglide/messages.js';
@@ -85,7 +86,7 @@
 					: shell.isolation === 'off'
 						? m.tool_isolation_off()
 						: shell.isolation === 'unavailable'
-							? m.tool_isolation_unavailable()
+							? isolationWarning(shell.isolationReason)
 							: shell.isolation === 'on'
 								? m.tool_isolation_on()
 								: shell.isolation === 'error'

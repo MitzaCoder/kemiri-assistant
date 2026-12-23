@@ -6,8 +6,9 @@ import { isolationStatus } from '#lib/server/pi/tool-fence';
 import type { RequestHandler } from './$types';
 
 function response(refresh = false) {
+	const status = isolationStatus(toolRoots, refresh);
 	return json(
-		{ status: isolationStatus(toolRoots, refresh) },
+		status === 'on' || status === 'off' ? { status } : { status: 'unavailable', reason: status },
 		{ headers: { 'cache-control': 'no-store' } }
 	);
 }

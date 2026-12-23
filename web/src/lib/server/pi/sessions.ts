@@ -1,5 +1,5 @@
 import { closeChatBrowser } from './chat-browser';
-import { isolationStatus, unavailable } from './tool-fence';
+import { isolationStatus, isolationErrors } from './tool-fence';
 import { toolRoots } from './box';
 import { isolatedMedia, isolatedTools, readToolFile } from './isolated-tools';
 import { nameExtension } from './assistant-name';
@@ -151,8 +151,9 @@ function sessionResourceLoader(parts: SessionParts): DefaultResourceLoader {
 			hidden: true,
 			factory: (pi) => {
 				pi.on('tool_call', () => {
-					if (isolationStatus(toolRoots) === 'unavailable')
-						return { block: true, reason: unavailable };
+					const status = isolationStatus(toolRoots);
+					if (status !== 'on' && status !== 'off')
+						return { block: true, reason: isolationErrors[status] };
 				});
 			}
 		},

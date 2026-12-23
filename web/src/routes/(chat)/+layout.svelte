@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isolationWarning } from '#lib/chat/isolation';
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { page } from '$app/state';
@@ -57,7 +58,9 @@
 				role="status"
 				class="shrink-0 bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-950 dark:bg-amber-950 dark:text-amber-100"
 			>
-				{shell.isolation === 'off' ? m.tool_isolation_off() : m.tool_isolation_unavailable()}
+				{shell.isolation === 'off'
+					? m.tool_isolation_off()
+					: isolationWarning(shell.isolationReason)}
 			</div>
 		{/if}
 		<div class="min-h-0 flex-1">{@render children()}</div>

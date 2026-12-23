@@ -492,6 +492,10 @@
     <string name="tool_isolation_enable" formatted="false">Activează izolarea</string>
     <string name="tool_isolation_confirm" formatted="false">Dezactivezi izolarea pe acest server? Instrumentele ar putea citi parole, modifica fișierele serverului sau trimite date private prin internet. Schimbarea afectează toate conversațiile și sarcinile programate.</string>
     <string name="tool_isolation_off" formatted="false">Izolarea este oprită. Instrumentele au acces la contul serverului și la fișierele sale private.</string>
+    <string name="tool_isolation_missing" formatted="false">Instrumentele sunt blocate. Instalează bubblewrap 0.8.0 sau mai nou pe serverul Linux și pune bwrap în PATH.</string>
+    <string name="tool_isolation_old" formatted="false">Instrumentele sunt blocate. Actualizează bubblewrap la 0.8.0 sau mai nou pentru --disable-userns ori actualizează Linux.</string>
+    <string name="tool_isolation_unsupported" formatted="false">Izolarea necesită Linux. Rulează serverul pe Linux cu bubblewrap 0.8.0 sau mai nou.</string>
+    <string name="tool_isolation_blocked" formatted="false">Izolarea nu a pornit. Rulează scripts/kemiri-assistant doctor pe server. Pentru Ubuntu 24.04 vezi AppArmor în web/README.md. Pentru Docker vezi docs/COMPOSE.md.</string>
     <string name="tool_isolation_unavailable" formatted="false">Instrumentele sunt blocate. Este necesar Linux cu bubblewrap și spații de nume pentru utilizatori.</string>
     <string name="tool_isolation_error" formatted="false">Nu am putut verifica izolarea instrumentelor.</string>
     <string name="settings_tab_general" formatted="false">General</string>

@@ -16,6 +16,7 @@ import { withDirectory } from '#lib/server/granted-files';
 import { useVault } from '#lib/server/notes/vault';
 
 export const GET: RequestHandler = async () => {
+	const status = isolationStatus(toolRoots);
 	let step = setupStep(sqlite);
 	const settings = await getSettings();
 	if (step === 'model' && settings.defaultModel.id) step = 'notes';
@@ -31,7 +32,8 @@ export const GET: RequestHandler = async () => {
 			locked: notesConfigured,
 			docker: process.env.KEMIRI_ASSISTANT_CONTAINER === 'docker',
 			model: settings.defaultModel.id,
-			tools: isolationStatus(toolRoots) !== 'unavailable',
+			tools: status === 'on' || status === 'off',
+			isolation: status,
 			go: !!executable('go'),
 			python: !!executable('python3'),
 			browser: !!findChromium()

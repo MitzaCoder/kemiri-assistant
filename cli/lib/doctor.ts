@@ -8,6 +8,8 @@
  * is reported as warnings so a doctor run on a sleeping GPU box is not a
  * failure.
  */
+import { packagedChromium } from '../../web/src/lib/server/pi/chromium';
+import { probeIsolation, isolationErrors } from '../../web/src/lib/server/pi/tool-fence';
 import { access, readFile, stat } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { createServer } from 'node:net';
@@ -196,14 +198,30 @@ export async function doctorChecks(options: DoctorOptions): Promise<Check[]> {
 			'Install Python 3 to draw plots.'
 		)
 	);
+	const probe = probeIsolation(
+		{
+			workspace: '/tmp',
+			skills: '',
+			notes: '',
+			location: '',
+			artifacts: '',
+			web: webAppDir
+		},
+		true,
+		platform
+	);
 	checks.push(
-		await commandCheck(
-			options,
-			'tool isolation',
-			['bwrap', '--unshare-user', '--disable-userns', '--ro-bind', '/', '/', 'true'],
-			'warn',
-			'Tools stay off. Install bubblewrap and enable unprivileged user namespaces.'
-		)
+		probe.status === 'on'
+			? { name: 'tool isolation', status: 'ok', detail: 'Sandbox launched' }
+			: {
+					name: 'tool isolation',
+					status: 'warn',
+					detail: probe.detail || probe.status,
+					hint:
+						probe.status === 'blocked'
+							? 'Check user namespaces, Bash, GNU find, awk and Node 24 inside the sandbox. See AppArmor in web/README.md or docs/COMPOSE.md for Docker.'
+							: isolationErrors[probe.status]
+				}
 	);
 
 	checks.push(...(await tailscaleChecks(options, platform, user, uid)));
@@ -248,7 +266,7 @@ async function commandCheck(
 }
 
 async function chromiumCheck(options: DoctorOptions): Promise<Check> {
-	const configured = options.env.CHROMIUM?.trim();
+	const configured = options.env.CHROMIUM?.trim() || packagedChromium();
 	if (configured) {
 		return (await statPath(configured))
 			? { name: 'chromium', status: 'ok', detail: configured }

@@ -226,8 +226,7 @@ private fun GeneralSection(vm: AppViewModel, onSaved: () -> Unit) {
         confirming -> R.string.tool_isolation_confirm
         disabled -> R.string.tool_isolation_off
         vm.isolation == "on" -> R.string.tool_isolation_on
-        vm.isolation == "unavailable" -> R.string.tool_isolation_unavailable
-        else -> R.string.tool_isolation_error
+        else -> dev.kemiri.assistant.ui.isolationWarning(vm.isolation) ?: R.string.tool_isolation_error
     }
     Heading(stringResource(R.string.tool_isolation_title))
     Card {

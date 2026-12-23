@@ -137,6 +137,16 @@ fun App(vm: AppViewModel, features: Features = Features()) {
     }
 }
 
+internal fun isolationWarning(status: String?) = when (status) {
+    "missing" -> R.string.tool_isolation_missing
+    "old" -> R.string.tool_isolation_old
+    "blocked" -> R.string.tool_isolation_blocked
+    "unsupported" -> R.string.tool_isolation_unsupported
+    "unavailable" -> R.string.tool_isolation_unavailable
+    "off" -> R.string.tool_isolation_off
+    else -> null
+}
+
 internal val LocalAssistantName = compositionLocalOf { DEFAULT_ASSISTANT_NAME }
 
 @Composable
@@ -160,9 +170,9 @@ private fun SignedIn(vm: AppViewModel, features: Features) {
                 onPauseOrDispose { }
             }
             Column(Modifier.fillMaxSize()) {
-                if (vm.isolation == "off" || vm.isolation == "unavailable") {
+                isolationWarning(vm.isolation)?.let { warning ->
                     T(
-                        stringResource(if (vm.isolation == "off") R.string.tool_isolation_off else R.string.tool_isolation_unavailable),
+                        stringResource(warning),
                         Modifier.fillMaxWidth().background(AssistantTheme.colors.bgElev).statusBarsPadding().padding(12.dp),
                         style = Text.xs, color = AssistantTheme.colors.warning,
                     )

@@ -151,7 +151,8 @@ describe.skipIf(!supported)('Linux tool isolation', () => {
 	}
 	it('passes only the chat pipe across calls and no data grants into the browser fence', async () => {
 		roots.skills = path.resolve('../agent/skills');
-		vi.stubEnv('CHROMIUM', process.execPath);
+		// CI's Node process runs from a private tool cache, outside the browser grants.
+		vi.stubEnv('CHROMIUM', existsSync('/usr/bin/node') ? '/usr/bin/node' : process.execPath);
 		const real = fence.renderCommand;
 		const spy = vi.spyOn(fence, 'renderCommand').mockImplementation((file, pipe) => {
 			const job = real(file, pipe);

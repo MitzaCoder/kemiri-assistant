@@ -9,11 +9,11 @@ if [ -f /data/auth-secret ] && [ ! -e "$DATABASE_URL.secret" ]; then
     mv /data/auth-secret "$DATABASE_URL.secret"
 fi
 PI_CODING_AGENT_DIR="$box" bun -e '
-    import { isolationStatus, unavailable } from "./src/lib/server/pi/tool-fence.ts";
+    import { isolationStatus, isolationErrors } from "./src/lib/server/pi/tool-fence.ts";
     const status = isolationStatus({workspace: "/tmp"});
     if (status === "on") console.log("Tool isolation: on");
     else if (status === "off") console.warn("Tool isolation: off by explicit choice. Tools can access server data and credentials.");
-    else console.error("Tools disabled:", unavailable, "On Docker with AppArmor, follow docs/COMPOSE.md (AppArmor).");
+    else console.error("Tools disabled:", isolationErrors[status], "On Docker with AppArmor, follow docs/COMPOSE.md (AppArmor).");
 '
 exec node --input-type=module -e '
     import { prepareServer } from "../cli/lib/bootstrap.ts";

@@ -1,6 +1,6 @@
 import { allowsHostTools } from './isolation-setting';
 import { execFileSync } from 'node:child_process';
-import { existsSync, realpathSync } from 'node:fs';
+import { existsSync, readdirSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 
 /** Only pass paths chosen by the operator. Never turn a tool argument into a mount. */
@@ -46,6 +46,23 @@ export function executable(name: string) {
 	}
 }
 
+// Recreate only the missing middle links. Never bind /etc/alternatives or
+// follow a host-selected alternative outside the existing runtime trees.
+function alternativeLinks() {
+	const dir = '/etc/alternatives';
+	const flags: string[] = [];
+	if (!existsSync(dir)) return flags;
+	for (const name of readdirSync(dir)) {
+		if (!/^(awk|which|lib(blas|lapack)\.so\.3-[\w-]+)$/.test(name)) continue;
+		const link = path.join(dir, name);
+		if (!existsSync(link)) continue;
+		const target = realpathSync(link);
+		if (/^\/usr\/(bin|lib|lib64)\//.test(target))
+			flags.push('--symlink', target, '/etc/alternatives/' + name);
+	}
+	return flags;
+}
+
 // A whole Nix store may include machine configuration. Expose only the runtime closures.
 let cachedRuntime: { mounts: string[]; searchPath: string } | undefined;
 function runtime() {
@@ -89,13 +106,21 @@ function runtime() {
 	]) {
 		if (existsSync(dir)) mounts.push('--ro-bind', dir, dir);
 	}
+	mounts.push(...alternativeLinks());
 	bins.add('/usr/bin');
 	bins.add('/bin');
 	return (cachedRuntime = { mounts, searchPath: [...bins].join(':') });
 }
 
-export const unavailable =
-	'Tool isolation is unavailable. Install bubblewrap on Linux and enable unprivileged user namespaces.';
+export const isolationErrors = {
+	missing:
+		'Tools are blocked. Install bubblewrap 0.8.0 or newer on the Linux server and put bwrap on PATH.',
+	old: 'Tools are blocked. Upgrade bubblewrap to 0.8.0 or newer for --disable-userns, or upgrade Linux.',
+	unsupported:
+		'Tool isolation requires Linux. Run the server on Linux with bubblewrap 0.8.0 or newer.',
+	blocked:
+		'The tool sandbox could not start. Run scripts/kemiri-assistant doctor on the server. For Ubuntu 24.04 see AppArmor in web/README.md. For Docker see docs/COMPOSE.md.'
+} as const;
 
 // Hard links already present at grant time are aliases, even under a bind mount.
 // Check *inside* the namespace (never traverse a writable tree on the host).
@@ -152,10 +177,10 @@ export function fencedCommand(
 	command: string,
 	args: string[],
 	cwd = roots.workspace,
-	profile: 'tools' | 'build' | 'artifact' | 'render' | 'browser' | 'sdk' = 'tools',
+	profile: 'tools' | 'build' | 'artifact' | 'render' | 'browser' | 'sdk' | 'probe' = 'tools',
 	browserSocket?: BrowserSocket
 ) {
-	const host = allowsHostTools();
+	const host = profile !== 'probe' && allowsHostTools();
 	if (browserSocket && host !== browserSocket.host)
 		throw Error('Tool isolation changed. Retry the command.');
 	if (host) {
@@ -177,7 +202,11 @@ export function fencedCommand(
 		return { command, args, env, cwd };
 	}
 	const bwrap = executable('bwrap');
-	if (process.platform !== 'linux' || !bwrap) throw Error(unavailable);
+	if (process.platform !== 'linux' || !bwrap)
+		throw Error(
+			'Tool isolation is unavailable. ' +
+				isolationErrors[process.platform !== 'linux' ? 'unsupported' : 'missing']
+		);
 	const { mounts, searchPath } = runtime();
 	const env: NodeJS.ProcessEnv = {
 		PATH: searchPath,
@@ -226,7 +255,7 @@ export function fencedCommand(
 		env.KEMIRI_ASSISTANT_BROWSER = '/run/kemiri-browser';
 		flags.push('--ro-bind', browserSocket.path, env.KEMIRI_ASSISTANT_BROWSER);
 	}
-	const checked: string[] = [];
+	const checked: string[] = profile === 'probe' ? ['/tmp'] : [];
 	function grant(dir: string, write: boolean) {
 		if (!existsSync(dir)) return;
 		if (realpathSync(dir) !== dir || dir === '/' || dir === env.HOME)
@@ -249,6 +278,12 @@ export function fencedCommand(
 	}
 	const chrome = profile === 'render' || profile === 'browser';
 	if (!chrome) grant(roots.artifacts, !build);
+	// Keep Ubuntu's host Chrome userns profile out of the sandbox. Inside,
+	// Chrome must inherit the launcher's restrictions and private runtime.
+	if (chrome && command === '/opt/google/chrome/chrome') {
+		flags.push('--ro-bind', '/opt/google/chrome', '/run/kemiri-chrome');
+		command = '/run/kemiri-chrome/chrome';
+	}
 	if (chrome && command.startsWith('/nix/store/')) {
 		const closure = execFileSync('nix-store', ['-qR', command], { encoding: 'utf8' });
 		for (const dir of closure.trim().split('\n'))
@@ -360,19 +395,42 @@ export function renderCommand(file: string, pipe = false) {
 let probed: string | undefined;
 export function isolationStatus(roots: ToolRoots, refresh = false) {
 	if (allowsHostTools()) return 'off';
+	return probeIsolation(roots, refresh).status;
+}
+
+type Probe = { status: 'on' } | { status: keyof typeof isolationErrors; detail?: string };
+export function probeIsolation(
+	roots: ToolRoots,
+	refresh = true,
+	platform: string = process.platform
+): Probe {
+	if (platform !== 'linux') return { status: 'unsupported' };
+	const binary = executable('bwrap');
+	if (!binary) return { status: 'missing' };
+	if (!refresh && binary === probed) return { status: 'on' };
+	probed = undefined;
 	try {
-		const binary = executable('bwrap');
-		if (!binary) return 'unavailable';
-		if (refresh || binary !== probed) {
-			// Test the launcher separately. The actual launch checks its grants
-			// and must surface the name of any refused file, not a generic setup error.
-			const job = fencedCommand({ ...roots, artifacts: '' }, 'true', [], '/tmp', 'artifact');
-			execFileSync(job.command, job.args, { env: job.env, stdio: 'ignore' });
-			probed = binary;
+		// Exercise the real census against private /tmp, not the operator's grants.
+		const job = fencedCommand({ ...roots, artifacts: '' }, 'node', ['--version'], '/tmp', 'probe');
+		execFileSync(job.command, job.args, {
+			env: job.env,
+			stdio: ['ignore', 'ignore', 'pipe'],
+			timeout: 10000
+		});
+		probed = binary;
+		return { status: 'on' };
+	} catch (error) {
+		const detail = (error as { stderr?: Buffer }).stderr?.toString().trim().split('\n')[0];
+		try {
+			const version = execFileSync(binary, ['--version'], {
+				encoding: 'utf8',
+				timeout: 3000,
+				stdio: ['ignore', 'pipe', 'ignore']
+			}).trim();
+			if (/^bubblewrap 0\.[0-7]\./.test(version)) return { status: 'old', detail: version };
+		} catch {
+			/* The system may block even --version. */
 		}
-		return 'on';
-	} catch {
-		probed = undefined;
-		return 'unavailable';
+		return { status: 'blocked', detail };
 	}
 }

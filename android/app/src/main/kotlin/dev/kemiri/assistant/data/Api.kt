@@ -447,7 +447,9 @@ class AssistantApi(
         val response = if (enable == null) get(route) else post(route, buildJsonObject {
             put("choice", if (enable) "isolate" else "allow-host-access")
         })
-        return WireJson.parseToJsonElement(response).jsonObject.string("status") ?: "error"
+        val body = WireJson.parseToJsonElement(response).jsonObject
+        val status = body.string("status") ?: "error"
+        return if (status == "unavailable") body.string("reason") ?: status else status
     }
 
     suspend fun skillAccounts(id: String? = null, email: String? = null, secret: String? = null): List<SkillAccount> {
