@@ -20,6 +20,16 @@ After dependency changes regenerate notices with `node scripts/notices.mjs`.
 Use a short imperative title like `fix(chat): explain failed connections`.
 Describe why, include a regression test and show visible changes in the pull request.
 
+## Temporary test files
+
+The web unit script, Bun CLI tests and Android unit workers each own a
+private temporary directory. Use the commands above rather than invoking
+Vitest directly. For a failing test, prefix the command with
+`KEEP_TEST_FILES=1`, for example `KEEP_TEST_FILES=1 bun test cli`.
+The runner prints the directory (for Android, see test standard error).
+Remove only that directory after inspection. Explicit per-test cleanup
+still runs. A forced kill (`SIGKILL`) can prevent cleanup.
+
 ## Skills and accounts
 
 - Add `agent/skills/<name>/SKILL.md`. Follow `vremea` for Go wrappers.

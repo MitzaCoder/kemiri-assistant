@@ -1,5 +1,6 @@
 package dev.kemiri.assistant.phone
 
+import dev.kemiri.assistant.testDirectory
 import dev.kemiri.assistant.data.ApiException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
@@ -9,10 +10,9 @@ import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.File
-import java.nio.file.Files
 
 class OutboxDrainerTest {
-    private fun file() = File(Files.createTempDirectory("outbox").toFile(), "outbox.jsonl")
+    private fun file() = File(testDirectory("outbox"), "outbox.jsonl")
 
     private fun removed(i: Int) = Removed("k$i", i.toLong(), "dismissed")
 

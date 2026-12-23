@@ -233,9 +233,12 @@ describe('artifact build', () => {
 	}, 120_000);
 
 	it('rejects a relative import that escapes the artifact', async () => {
-		const dir = await scratch({
-			'App.svelte': `<script>import outside from '../../../../etc/hostname';</script>{outside}`
-		});
+		const dir = await scratch({});
+		const outside = path.relative(dir, '/etc/hostname');
+		await writeFile(
+			path.join(dir, 'App.svelte'),
+			`<script>import outside from ${JSON.stringify(outside)};</script>{outside}`
+		);
 		const result = await buildFrame({ artifactDir: dir });
 		expect(result.ok).toBe(false);
 		expect(failures(result)).toMatch(/only the artifact's own files/);

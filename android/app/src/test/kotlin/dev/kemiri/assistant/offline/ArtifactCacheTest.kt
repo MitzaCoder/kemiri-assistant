@@ -1,14 +1,14 @@
 package dev.kemiri.assistant.offline
 
+import dev.kemiri.assistant.testDirectory
 import java.nio.file.Files
-import kotlin.io.path.createTempDirectory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ArtifactCacheTest {
-    private val dir = createTempDirectory("artifact-cache").toFile()
+    private val dir = testDirectory("artifact-cache")
 
     private fun cache() = ArtifactCache(dir)
 

@@ -1,5 +1,6 @@
 package dev.kemiri.assistant.offline
 
+import dev.kemiri.assistant.testDirectory
 import dev.kemiri.assistant.data.ApiException
 import dev.kemiri.assistant.data.CheckinEvening
 import dev.kemiri.assistant.data.CheckinOverview
@@ -25,7 +26,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import java.io.IOException
-import java.nio.file.Files
 
 private const val NOW = 1_790_000_000_000L
 private const val MIN = 60_000L
@@ -132,7 +132,7 @@ class OverlayTest {
 }
 
 class QueueTest {
-    private fun queue() = ChangeQueue(File(Files.createTempDirectory("queue").toFile(), "queue.json"))
+    private fun queue() = ChangeQueue(File(testDirectory("queue"), "queue.json"))
 
     @Test
     fun keepsChangesInOrderAcrossRestarts() {

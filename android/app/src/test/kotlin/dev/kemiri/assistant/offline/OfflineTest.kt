@@ -1,5 +1,6 @@
 package dev.kemiri.assistant.offline
 
+import dev.kemiri.assistant.testDirectory
 import dev.kemiri.assistant.data.PhoneDevice
 import dev.kemiri.assistant.data.PhoneNotification
 import dev.kemiri.assistant.data.Reminder
@@ -13,7 +14,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
-import java.nio.file.Files
 
 private const val NOW = 1_790_000_000_000L
 private const val HOUR = 60 * 60_000L
@@ -22,7 +22,7 @@ private const val A = "0123456789abcdef0123456789abcdef"
 private const val B = "fedcba9876543210fedcba9876543210"
 
 class OfflineStoreTest {
-    private fun store() = OfflineStore(File(Files.createTempDirectory("offline").toFile(), "server"))
+    private fun store() = OfflineStore(File(testDirectory("offline"), "server"))
 
     @Test
     fun keepsRepliesReadAloudUntilTheirChatGoes() {

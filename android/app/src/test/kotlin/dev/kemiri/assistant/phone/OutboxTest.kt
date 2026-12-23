@@ -1,14 +1,14 @@
 package dev.kemiri.assistant.phone
 
+import dev.kemiri.assistant.testDirectory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
-import java.nio.file.Files
 
 class OutboxTest {
-    private fun file() = File(Files.createTempDirectory("outbox").toFile(), "outbox.jsonl")
+    private fun file() = File(testDirectory("outbox"), "outbox.jsonl")
 
     private fun removed(i: Int) = Removed("k$i", i.toLong(), "dismissed")
 

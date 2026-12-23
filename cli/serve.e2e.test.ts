@@ -125,7 +125,8 @@ describe('kemiri-assistant serve', () => {
 				const code = await child.exited;
 				expect(code).toBe(0);
 			} finally {
-				if (child.exitCode === null) child.kill('SIGKILL');
+				// Let the CLI stop its Node server even when an assertion fails.
+				if (child.exitCode === null) child.kill('SIGTERM');
 				await child.exited;
 			}
 		},

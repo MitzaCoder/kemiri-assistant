@@ -50,10 +50,15 @@ jobs:
         run: |
           bwrap --version
           test -x "$CHROMIUM"
-          bun run test:unit -- --run --project server
+          # Only count files in this job's private parent, never shared /tmp.
+          scratch=$(mktemp -d)
+          trap 'rm -rf -- "$scratch"' EXIT
+          TMPDIR="$scratch" bun run test:unit -- --run --project server
+          (cd .. && TMPDIR="$scratch" bun test cli)
+          rmdir "$scratch"
+          trap - EXIT
           bun run check
           bun run lint
-      - run: bun test cli
       - name: Skills
         run: |
           for mod in agent/skills/*/go.mod; do (cd "${mod%/*}" && go test ./...); done

@@ -15,5 +15,7 @@ out of commits.
   as fixtures. Recheck upstream notices when updating dependencies.
 - When changing isolation, test stock alternatives and the installed browser
   paths. A successful namespace launch alone does not exercise the hard-link census.
+- Use the unit test script rather than bare Vitest for temporary directory
+  cleanup. See `CONTRIBUTING.md` for keeping failed fixtures.
 - Keep handoffs brief: record only unfinished work useful to another
   contributor. Use revision descriptions for completed changes.
