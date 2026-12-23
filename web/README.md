@@ -217,13 +217,67 @@ bun run pair   # one-time links: a browser link and the app's QR code
 
 ### Tool isolation
 
-Install **bubblewrap** (`bwrap` with `--disable-userns` support), Bash,
+Install **bubblewrap 0.8.0+** (`bwrap` with `--disable-userns` support), Bash,
 GNU findutils, awk, coreutils and Node 24 on the Linux server's service PATH. The
 service needs unprivileged user namespaces. On NixOS the launcher also
 needs `nix-store` to select the tools' runtime dependencies. Use actual
 folders, not symlinks, for the box, workspace, vault and source roots.
 Keep these roots separate. Never put secrets, private mounts, privileged
 sockets, application databases or server configuration under a grant.
+
+The version is a feature minimum, not a security guarantee. Install current
+security updates. [CVE-2026-87766](https://security-tracker.debian.org/tracker/CVE-2026-87766)
+affects sandbox setup: a parent symlink can redirect writes onto the host.
+The launcher uses operator-selected destinations, not command arguments,
+and does not nest data grants. This limits exposure but is not a patch.
+Prefer a fixed package (upstream 0.12.0+, Debian 13 security updates).
+Check [Ubuntu's status](https://ubuntu.com/security/CVE-2026-87766) before
+choosing a release. Never use a setuid workaround.
+
+On plain Ubuntu or Debian, use a system Node 24 in `/usr/bin`, not a private
+home directory. If installing a standalone binary, copy it with
+`sudo install -m 0755 /path/to/node /usr/bin/node` only if that path is
+unused. Keep it updated. For Go skills use `sudo apt install golang-go`
+on Debian 13 or Ubuntu 26.04. On Ubuntu 24.04 use
+`sudo apt install golang-1.24-go` and, on a clean system without `/usr/bin/go`,
+`sudo ln -s /usr/lib/go-1.24/bin/go /usr/bin/go`. Check `go version` (1.24+).
+For browsing and previews use `sudo apt install chromium` on Debian or the
+Google Chrome stable deb on amd64 Ubuntu, not the Snap launcher. The app
+finds `/usr/lib/chromium/chromium` and `/opt/google/chrome/chrome` directly.
+Only the Chrome browser and renderer get the latter package directory,
+read-only at `/run/kemiri-chrome`. No other part of `/opt` is shared.
+
+The fence recreates just `awk`, `which`, `libblas.so.3-<architecture>` and
+`liblapack.so.3-<architecture>` links under `/etc/alternatives`, pointing
+only into already visible `/usr/bin`, `/usr/lib` or `/usr/lib64`. It does
+not mount the alternatives directory. Keep distribution links intact.
+
+#### AppArmor on Ubuntu 24.04
+
+Run `scripts/kemiri-assistant doctor` from the checkout. It runs the actual
+launcher, including the hard-link check in a private temporary directory and
+Node. If `bwrap` reports a UID mapping denial and `sudo journalctl -k` shows
+AppArmor denying `bwrap` in `unprivileged_userns`, check that there is no
+existing profile for `/usr/bin/bwrap`. On stock 24.04 only:
+
+```sh
+sudo install -m 0644 apparmor/kemiri-bwrap /etc/apparmor.d/kemiri-bwrap
+sudo apparmor_parser -r -W /etc/apparmor.d/kemiri-bwrap
+scripts/kemiri-assistant doctor
+```
+
+This policy applies to **all users of `/usr/bin/bwrap`**, not Node or other
+programs. It permits user namespaces and mount setup, limits launcher
+capabilities and stacks a capability denial on the launched program. It can
+therefore affect other Bubblewrap users. It does not change the global
+namespace restriction. To remove it, stop the server, run
+`sudo apparmor_parser -R /etc/apparmor.d/kemiri-bwrap` and then
+`sudo rm /etc/apparmor.d/kemiri-bwrap`. Remove it before upgrading to 26.04,
+which ships its own policy. Debian 13 needs neither step. For Docker use
+[the separate container policy](../docs/COMPOSE.md). If namespaces are
+blocked by another policy, use a Linux VM that permits them.
+
+#### Checking the fence
 
 **Settings → General → Tool isolation** reports a failed launch. There is
 no automatic fallback on macOS, in restricted containers or on hosts

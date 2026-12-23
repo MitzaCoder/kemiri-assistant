@@ -50,11 +50,24 @@ signing key, database and model settings without prompting. It listens only on
 Changes save immediately. Return to **Settings → General → Local setup**
 to change the model or folder. Files aren't moved. See [model details](web/README.md#local-models).
 
-**Optional programs** in setup or `scripts/kemiri-assistant doctor` explain
-what is missing. For tools install bubblewrap and enable unprivileged user
-namespaces ([isolation](web/README.md#tool-isolation)). Install Go for web
-search and train accounts, Chromium for browsing and previews, Python 3 for
-plots. Voice, transcription, push and maps aren't needed for chat. See
+**Optional programs** in setup and `scripts/kemiri-assistant doctor` explain
+what is missing. For tools, install **bubblewrap 0.8.0 or newer** with security
+updates. On Ubuntu 24.04, 26.04 or Debian 13, run these before `serve`:
+
+```sh
+sudo apt update
+sudo apt install bubblewrap bash findutils coreutils mawk python3-matplotlib python3-lxml curl git unzip ripgrep
+scripts/kemiri-assistant doctor
+```
+
+Node 24 must be available as `/usr/bin/node`, not just in a version manager.
+On Ubuntu 24.04, a denied UID mapping needs the [AppArmor profile](web/README.md#apparmor-on-ubuntu-2404).
+Do not turn off isolation. On Ubuntu 22.04 the default package is too old:
+upgrade the system or install a current non-setuid Bubblewrap.
+See [tool isolation](web/README.md#tool-isolation) for security updates,
+Go 1.24+ for skills and a browser for previews and chat.
+
+Voice, transcription, push and maps aren't needed for chat. See
 [optional settings](web/.env.example) and [voice](docs/VOICE.md).
 
 **Romania only:** `carburanti`, `cfr-trains`, `interregional`, `olx` and `vremea`.

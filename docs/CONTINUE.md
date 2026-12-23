@@ -13,5 +13,7 @@ out of commits.
   when bubblewrap is installed.
 - Train connector tests use a fake site. Never use real accounts or orders
   as fixtures. Recheck upstream notices when updating dependencies.
+- When changing isolation, test stock alternatives and the installed browser
+  paths. A successful namespace launch alone does not exercise the hard-link census.
 - Keep handoffs brief: record only unfinished work useful to another
   contributor. Use revision descriptions for completed changes.
