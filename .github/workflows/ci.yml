@@ -16,7 +16,7 @@ jobs:
         run: |
           npm install --global bun@1.4.4
           echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37' 'build-tools;37.0.0'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.0' 'build-tools;37.0.0'
           apt-get download bubblewrap
           dpkg-deb -x bubblewrap_*.deb "$RUNNER_TEMP/tools"
           echo "$RUNNER_TEMP/tools/usr/bin" >> "$GITHUB_PATH"
